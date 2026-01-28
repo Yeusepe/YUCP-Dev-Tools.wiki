@@ -265,7 +265,7 @@ When the window is narrow:
 
 ## Tips
 
-- **Quick Search**: Just start typing when the sidebar has focus - no need to click first
+- **Quick Search**: Just start typing when the sidebar has focus, no need to click first
 - **Tag Shortcuts**: Right-click tag chips to change colors or delete tags
 - **Bulk Operations**: Select multiple profiles to perform actions on all of them at once
 - **Keyboard Navigation**: Use arrow keys to move through the profile list
@@ -287,7 +287,7 @@ When the window is narrow:
 **Problem**: The sidebar appears empty with no profiles.
 
 **Solution**:
-- Check if search filters are active - clear the search field
+- Check if search filters are active, clear the search field
 - Make sure you have profiles in your project
 - Try closing and reopening the window
 
@@ -475,7 +475,6 @@ The banner appears at the very top of the profile details, spanning the full wid
 
 - **Optimal Size**: 1200x400 pixels gives the best quality
 - **File Size**: Keep images under 2MB for good performance
-- **Animated GIFs**: Use sparingly - they can slow things down
 - **Placeholder**: A default placeholder appears if no banner is set
 
 ## Troubleshooting
@@ -606,7 +605,7 @@ The Package Identity section appears at the top of the profile details, right be
 2. Write a clear description of what your package does
 3. You can use multiple lines
 4. This description appears in Unity's Package Manager
-5. Be specific and helpful - users read this to understand your package
+5. Be specific and helpful, users read this to understand your package
 
 ### Adding Your Author Name
 
@@ -652,7 +651,7 @@ The Package Identity section appears at the top of the profile details, right be
 
 - **Package Name**: Use reverse domain notation to ensure uniqueness
 - **Version**: Follow semantic versioning (major.minor.patch) for consistency
-- **Description**: Write clearly - this is what users see first
+- **Description**: Write clearly this is what users see first
 - **Tags**: Use tags to organize profiles and make them easier to find
 - **Tag Colors**: Color-code tags for visual organization
 - **Product Links**: Add links to help users find documentation and support
@@ -2232,3 +2231,640 @@ When users install your package:
 - Ensure you have backups
 - Follow completion dialog instructions
 - Check console for errors during repair
+
+# Exclusion Filters
+
+## What are Exclusion Filters?
+
+Exclusion Filters let you automatically exclude files and folders from export based on patterns. You can exclude files by name, path, or extension - useful for excluding temporary files, build artifacts, or other content you don't want in your package.
+
+## Where to Find It
+
+The Exclusion Filters section appears in the profile details. It's collapsible and can be accessed via the top navigation bar.
+
+![Exclusion Filters Section](https://github.com/user-attachments/assets/70cc2615-d0b5-4a7e-8900-acac9764e254)
+
+## What You'll See
+
+### Pattern List
+
+A list showing all your exclusion patterns. Each pattern shows:
+- The pattern type (Name, Path, Extension, etc.)
+- The pattern itself (what to match)
+- A × button to remove it
+
+### Add Pattern Button
+
+A "+ Add Pattern" button to create new exclusion rules.
+
+### Help Information
+
+Explanatory text about how exclusion patterns work.
+
+## How to Use It
+
+### Adding an Exclusion Pattern
+
+1. Expand the Exclusion Filters section
+2. Click "+ Add Pattern"
+3. A new pattern item appears
+5. Enter the pattern in the input field (REGEX)
+6. The pattern applies immediately
+7. Matching files are excluded from export
+
+### Removing an Exclusion Pattern
+
+1. Expand the Exclusion Filters section
+2. Find the pattern you want to remove
+3. Click the × button on that pattern
+4. The pattern is removed
+5. Previously excluded files may now be included (if they pass other filters)
+
+### Testing Patterns
+
+1. Add an exclusion pattern
+2. Expand the Export Inspector section
+3. Check if matching files are excluded
+4. Adjust the pattern if needed
+5. Rescan assets to verify the changes
+
+## Pattern Examples
+
+Here are some common patterns you might use:
+
+- **Extension**: `*.tmp` - Excludes all .tmp files
+- **Name**: `*temp*` - Excludes files with "temp" in the name
+- **Path**: `**/Build/**` - Excludes Build folders anywhere
+- **Regex**: `.*\.(log|tmp)$` - Excludes .log and .tmp files (advanced)
+
+## Pattern Tips
+
+- **Wildcards**: Use * to match any characters, ? to match a single character
+- **Path Patterns**: Use ** to match folders recursively
+- **Test First**: Test patterns in Export Inspector before exporting
+- **Common Patterns**: Consider excluding .meta files, .tmp files, Build folders
+
+## Tips
+
+- **Wildcards**: Use * for any characters, ? for single character
+- **Path Patterns**: Use ** for recursive matching
+- **Test First**: Test patterns in Export Inspector before export
+- **Common Patterns**: Exclude .meta, .tmp, Build folders
+
+## Troubleshooting
+
+### Pattern Not Working
+
+**Problem**: Your exclusion pattern doesn't exclude files.
+
+**Solution**:
+- Check that the pattern syntax is correct
+- Make sure the pattern type matches what you're trying to do
+- Rescan assets after adding the pattern
+- Test the pattern in Export Inspector to see if it matches
+
+### Too Many Exclusions
+
+**Problem**: Your pattern excludes more files than you intended.
+
+**Solution**:
+- Make the pattern more specific
+- Use path-based patterns instead of name-based ones
+- Test the pattern before applying it
+- Remove overly broad patterns
+
+# Dependencies
+
+## What are Dependencies?
+
+Dependencies are **other Unity packages** your export needs (e.g. `com.vrchat.base`, `com.yucp.components`). You add them in the Dependencies tab and choose how to ship them:
+
+- **Bundle**: Package files are included **inside** your exported .unitypackage. Users get them when they import—no extra install.
+- **Dependency**: Package files are **not** included. The package is listed in generated `package.json`. When users import your .unitypackage, an **installer** runs and offers to install those **VPM** dependencies. If they click **Install**, they get installed automatically.
+
+## Where to Find It
+
+The Dependencies section is in the profile details when you open the **Dependencies** tab in the top navigation bar. The section is collapsible.
+
+![Dependencies Section](https://github.com/user-attachments/assets/331dcb56-680e-4909-a48b-8055b1a5b2d5)
+
+## What You'll See
+
+### Help Information
+
+Short explanations of the two modes:
+- **Bundle**: Include the dependency’s files directly in your exported package
+- **Dependency**: Add to package.json so the installer can install it when users import your package
+
+### Important Warning
+
+A blue info box says something like: *"Everything you select here will be asked for the user to install when importing the package, and will be installed automatically if they click 'Install'."*
+
+That applies to **Dependency**-mode packages. For the installer to run, **Generate package.json** must be enabled in [Export Options](https://github.com/Yeusepe/YUCP-Dev-Tools/wiki/Package-Exporter#export-options).
+
+### Search and Filters
+
+- **Search**: Filter by package or display name
+- **Clear**: Reset search
+- **Enabled Only**: Show only enabled dependencies
+- **VPM Only**: Show only VPM (VRChat Package Manager) dependencies
+
+### Dependency List
+
+Each dependency is a card with:
+- **Enable** toggle
+- **Package name** (and [VPM] if it’s a VPM package)
+- **×** to remove it
+- **Configuration** when enabled (version, export mode, VPM settings, etc.)
+
+### Action Buttons
+
+- **Select All**: Enable all
+- **Deselect All**: Disable all
+- **Add dependency manually**: Add a new entry
+- **Auto-Detect Used**: Scan export folders (prefabs, scenes) and add packages you use
+
+## Dependency Modes
+
+### Bundle Mode
+
+**What it does**: Puts the dependency’s files (from `Packages/<packageName>/`) into your .unitypackage. They are extracted into the user’s `Packages/` folder when they import.
+
+**When to use**:
+- You can redistribute the dependency
+- It’s small enough that your package size is OK
+- You need it to always be present
+
+**Result**: Users get the dependency with your package. No extra install step.
+
+### Dependency Mode
+
+**What it does**: Does **not** include the dependency’s files. Adds it to the generated `package.json` (`dependencies` or `vpmDependencies`). The Exporter injects an **installer** into the .unitypackage. When users import, the installer runs and, for **VPM** dependencies, shows a dialog: *"This package requires… Would you like to install them now?"* **Install** → installs via VPM; **Cancel** → skips.
+
+**When to use**:
+- Large packages, or you can’t redistribute
+- Package is available via VPM (or Unity registry)
+
+**Result**: Users are **prompted** to install when they import. If they click **Install**, dependencies are installed automatically.
+
+### How automatic installation works (Dependency mode)
+
+1. You enable **Generate package.json** in Export Options and add **Dependency**-mode packages (e.g. VPM) in the Dependencies tab.
+2. On export, the Exporter generates `package.json` (with those dependencies) and injects it plus an **installer** script into the .unitypackage.
+3. User imports the .unitypackage → Unity extracts everything (your assets, installer, etc.).
+4. On next Editor load, the **installer** runs, finds the embedded package.json, and checks which **VPM** dependencies are missing.
+5. If any are missing, it shows **one** dialog listing them and **Install** / **Cancel**.
+6. **Install** → installer adds them via VPM, then cleans up. **Cancel** → no install, cleanup only.
+
+Without **Generate package.json**, no package.json or installer payload is added, so there is **no** automatic installation of Dependency-mode packages. Bundle-mode packages are still included as before.
+
+## How to Use It
+
+### Adding a Dependency Manually
+
+1. Open the Dependencies tab and expand the section.
+2. Click **Add dependency manually**.
+3. Fill in:
+   - **Package Name** (required), e.g. `com.example.package`
+   - **Version** (required), e.g. `1.0.0`
+   - **Display Name** (optional)
+   - **Export Mode**: Bundle or Dependency
+4. Enable the dependency (toggle on).
+5. Changes are saved with the profile.
+
+### Auto-Detecting Dependencies
+
+1. Add **export folders** first.
+2. Open Dependencies and click **Auto-Detect Used**.
+3. The tool scans prefabs/scenes in those folders for used packages.
+4. Discovered packages are added automatically; review and set export mode, version, etc.
+
+### Configuring VPM Dependencies
+
+1. Add or select the dependency.
+2. Enable **VPM Package**.
+3. The tool tries to resolve a VPM repository URL.
+4. If needed, set a **Custom VPM Index URL**.
+5. Ensure the resolved URL looks correct (no “VPM Missing URL” warning).
+
+### Enabling or Disabling Dependencies
+
+- **Single**: Use the Enable toggle on the dependency card.
+- **All**: **Select All** or **Deselect All**. Filters (e.g. Enabled Only, VPM Only) apply.
+
+### Removing Dependencies
+
+Click the **×** on the dependency card. It’s removed from the list; the profile saves automatically.
+
+## Understanding Warnings
+
+**Temp/Temporary** (yellow):
+- Shown for names containing “temp” or “temporary”.
+- Usually project-specific; often better not to distribute.
+
+**YUCP Dev Tools** (yellow):
+- Shown for YUCP Dev Tools packages.
+- Aimed at creators; often not for end-user distribution.
+
+**VPM Missing URL** (red):
+- No VPM download URL could be resolved.
+- The dependency is **skipped** when generating package.json.
+- Fix package name or set a **Custom VPM Index URL**.
+
+## Tips
+
+- Use **Auto-Detect Used** first, then adjust.
+- Pay attention to warnings; they often indicate broken or unintended config.
+- For VPM packages, confirm the resolved URL is correct.
+- **Bundle** for small / redistributable deps; **Dependency** for large or non-redistributable ones.
+- Use **Generate package.json** when you use Dependency mode and want the installer to offer automatic install.
+
+## Troubleshooting
+
+### Auto-Detect Not Finding Dependencies
+
+**Problem**: Auto-Detect adds nothing.
+
+**Solution**:
+- Add **export folders** first.
+- Ensure those assets (prefabs/scenes) actually use the packages.
+- Confirm the packages exist under `Packages/` in your project.
+- If needed, add dependencies manually.
+
+### VPM Dependency Not Resolving
+
+**Problem**: “No download URL found” or red VPM warning.
+
+**Solution**:
+- Check the package exists in VPM repos you use.
+- Verify **Package Name** (e.g. `com.vrchat.base`).
+- Try a **Custom VPM Index URL** if it’s in a custom repo.
+- Ensure the package is available (e.g. public or you have access).
+
+### Dependency Not In Export
+
+**Problem**: A dependency doesn’t appear in the exported package.
+
+**Solution**:
+- Ensure it’s **enabled** (toggle on).
+- **Bundle** mode: files are included in the .unitypackage; the package must exist under `Packages/<packageName>/` in your project.
+- **Dependency** mode: it’s written to package.json. Enable **Generate package.json** in [Export Options](08-Export-Options.md); otherwise the installer has nothing to use and there’s no automatic install.
+- Ensure the dependency isn’t filtered out (e.g. by search or VPM/Enabled filters).
+
+### Warning About Temp Dependencies
+
+**Problem**: Yellow warning for temp/temporary packages.
+
+**Solution**:
+- It’s informational, not a hard error.
+- Consider whether they should be distributed; temp packages often shouldn’t.
+- Remove them from the list if not needed.
+
+# Obfuscation
+
+## What is Obfuscation?
+
+Obfuscation protects your code by making it harder to read and reverse-engineer. It scrambles names, rearranges code structure, and adds confusion but your code still works exactly the same way. Think of it like putting your code through a blender: it still functions, but it's much harder to understand. This works for bundled profiles too.
+
+## Where to Find It
+
+The Obfuscation section appears in the profile details, accessible via the top navigation bar. It's collapsible to save space.
+
+![Obfuscation Section](https://github.com/user-attachments/assets/b9226360-88d3-4da0-86af-2df36541353e)
+
+## What You'll See
+
+### Enable Obfuscation Toggle
+
+A checkbox to turn obfuscation on or off for this profile.
+
+### Protection Level Dropdown
+
+Choose how much protection you want:
+- **Light** - Basic protection, fast processing
+- **Medium** - Balanced protection and performance (recommended for most)
+- **Aggressive** - Maximum protection, slower processing
+- **Custom** - Manual configuration (advanced)
+
+### Strip Debug Symbols
+
+A checkbox to remove debugging information from your code. This makes packages smaller and harder to debug, but also harder for others to understand your code.
+
+### Scan Assemblies Button
+
+A button that automatically finds all code assemblies (.dll files) in your export folders.
+
+### Assembly List
+
+A list showing all assemblies that can be obfuscated. Each assembly has a checkbox to include or exclude it from obfuscation.
+
+### Assembly Count
+
+Shows how many assemblies were found and how many are selected for obfuscation.
+
+## How to Use It
+
+### Enabling Obfuscation
+
+1. Expand the Obfuscation section
+2. Check "Enable Obfuscation"
+3. Select a protection level from the dropdown
+4. Choose which assemblies to obfuscate
+5. Obfuscation happens automatically when you export
+
+### Finding Assemblies to Obfuscate
+
+1. Make sure you've added export folders first
+2. Click "Scan Assemblies"
+3. The system finds all .dll files in your export folders
+4. They appear in the assembly list
+5. Check the boxes for assemblies you want to obfuscate
+
+### Adding Assemblies Manually
+
+1. Click "+ Add Assembly"
+2. The default assembly (Assembly-CSharp) is added
+3. Check the box to enable obfuscation for it
+4. Uncheck to exclude it
+
+### Choosing a Protection Level
+
+**Light Preset:**
+- Basic name scrambling
+- Fast processing
+- Minimal performance impact
+- Good for simple protection needs
+
+**Medium Preset:**
+- Balanced protection
+- Moderate processing time
+- Slight performance impact (1-3%)
+- Recommended for most packages
+
+**Aggressive Preset:**
+- Maximum protection
+- Slower processing
+- More performance impact (3-10%)
+- Use when protection is top priority
+
+**Custom Preset:**
+- Manual configuration
+- Fine-tune every setting
+- For advanced users with specific needs
+
+## Understanding Obfuscation
+
+### What Happens to Your Code
+
+**Names Get Scrambled:**
+- Method names become meaningless (like `a1()`, `b2()`)
+- Class names are changed
+- Variable names are replaced
+- Makes code unreadable but it still works
+
+**Code Structure Changes:**
+- Logic flow is rearranged
+- Fake branches are added
+- Makes it harder to follow the code
+- Functionality stays exactly the same
+
+**Strings May Be Encrypted:**
+- Text in your code is encrypted
+- Decrypted when needed at runtime
+- Prevents easy searching through code
+- Strings still work normally
+
+**Debug Info Removed (if enabled):**
+- Variable names stripped
+- Line numbers removed
+- Makes debugging harder
+- Reduces file size
+
+### What Stays the Same
+
+- **Your code works exactly the same** - All features function identically
+- **Performance is mostly unchanged** - Usually less than 5% impact
+- **Public APIs can be preserved** - If configured correctly
+- **Unity callbacks still work** - Unity integration is maintained
+
+## When to Use Obfuscation
+
+### Good Reasons to Obfuscate
+
+- **Protecting Intellectual Property** - Keep your algorithms secret
+- **Commercial Products** - Protect your investment
+- **Sensitive Code** - Algorithms you don't want copied
+- **Deterring Casual Users** - Most people won't bother trying to understand obfuscated code
+
+### When NOT to Obfuscate
+
+- **Open Source Projects** - Defeats the purpose of open source
+- **Code Using Reflection** - May break reflection-based features
+- **Serialization-Heavy Code** - Can break serialized data
+- **Development/Testing** - Makes debugging much harder
+
+## Protection Levels Explained
+
+### Light Preset
+
+**What it does:**
+- Renames methods, classes, and variables to simple names
+- No other changes
+
+**Protection:** Basic - Deters casual inspection
+
+**Performance:** Almost no impact
+
+**Best for:** Simple protection needs, quick obfuscation
+
+### Medium Preset
+
+**What it does:**
+- Renames symbols (more aggressively)
+- Rearranges code structure
+- Encrypts some strings
+- Removes some debug info
+
+**Protection:** Good - Requires effort to reverse
+
+**Performance:** Slight impact (1-3%)
+
+**Best for:** Most packages - good balance
+
+### Aggressive Preset
+
+**What it does:**
+- Maximum renaming
+- Heavy code restructuring
+- All strings encrypted
+- All debug info stripped
+- Adds fake code that never runs
+
+**Protection:** Strong - Very difficult to reverse
+
+**Performance:** Noticeable impact (3-10%)
+
+**Best for:** Maximum protection when security is priority
+
+## Debug Symbols Stripping
+
+### What Are Debug Symbols?
+
+Debug symbols contain information that helps debuggers:
+- Original variable names
+- Source file locations
+- Line numbers
+- Helpful for debugging but reveals code structure
+
+### What Happens When Stripped
+
+- Debug information is removed
+- Stack traces show obfuscated names
+- Error messages are less helpful
+- Package size is smaller
+- Code is harder to understand
+
+### When to Strip Debug Symbols
+
+**Strip them when:**
+- Creating final release packages
+- Distributing to users
+- You don't need debugging capability
+- Size optimization matters
+
+**Don't strip when:**
+- Still in development
+- Need to debug issues
+- User support requires detailed errors
+- Error reporting is important
+
+## Important Limitations
+
+### What Obfuscation CAN'T Do
+
+- **Make code impossible to reverse** - Determined attackers can still reverse engineer
+- **Protect against skilled attackers** - Takes time but is possible
+- **Hide everything** - Runtime analysis is still possible
+- **Prevent all reverse engineering** - Not a perfect solution
+
+### What Obfuscation CAN Do
+
+- **Deter casual users** - Most people won't bother
+- **Protect intellectual property** - Makes copying harder
+- **Make analysis time-consuming** - Significantly increases effort required
+- **Obscure implementation details** - Hides how things work
+
+## Best Practices
+
+### Before Obfuscating
+
+1. **Test your code thoroughly** - Make sure everything works perfectly first
+2. **Document your public APIs** - Help users understand what they can use
+3. **Consider legal implications** - Check licenses and compliance
+4. **Plan for updates** - Think about future versioning
+
+### When Obfuscating
+
+1. **Start with Light preset** - Test with minimal obfuscation first
+2. **Test after obfuscation** - Verify everything still works
+3. **Check performance** - Make sure impact is acceptable
+4. **Obfuscate incrementally** - One assembly at a time if possible
+
+### After Obfuscating
+
+1. **Test extensively** - Test all features and use cases
+2. **Monitor for issues** - Watch for user reports
+3. **Keep unobfuscated backup** - Store originals for debugging
+4. **Document settings** - Record what preset you used
+
+## Troubleshooting
+
+### Code Breaks After Obfuscation
+
+**Problem**: Features stop working after obfuscation.
+
+**Solution**:
+- Try a lighter preset (Light instead of Medium/Aggressive)
+- Exclude problematic assemblies from obfuscation
+- Check if you're using reflection - it may break
+- Test with Light preset first, then increase if needed
+
+### Reflection Doesn't Work
+
+**Problem**: Code that uses reflection breaks.
+
+**Solution**:
+- Exclude assemblies that use reflection
+- Use Light preset instead of Medium/Aggressive
+- Reflection relies on names, which obfuscation changes
+- Test reflection code after obfuscation
+
+### Serialization Issues
+
+**Problem**: Serialized data breaks after obfuscation.
+
+**Solution**:
+- Exclude serialization-related code
+- Use attributes to preserve serialized fields
+- Test serialization thoroughly
+- Consider using Light preset
+
+### Performance Problems
+
+**Problem**: Code runs slower after obfuscation.
+
+**Solution**:
+- Use a lighter preset
+- Reduce number of obfuscated assemblies
+- Some performance impact is normal (usually < 5%)
+- Test performance before and after
+
+### Package Size Increased
+
+**Problem**: Package is larger than expected.
+
+**Solution**:
+- Enable "Strip Debug Symbols" to reduce size
+- Aggressive preset adds fake code, increasing size
+- Consider using Medium preset instead
+- Review which assemblies really need obfuscation
+
+### Obfuscation Not Working
+
+**Problem**: Assemblies aren't obfuscated during export.
+
+**Solution**:
+- Make sure "Enable Obfuscation" is checked
+- Verify assemblies are in the list and enabled
+- Check that assemblies exist and are valid
+- Look in Unity's console for error messages
+
+### Export Fails
+
+**Problem**: Export fails when obfuscation is enabled.
+
+**Solution**:
+- Try a lighter preset
+- Check if assemblies are valid
+- Verify obfuscation tool is properly installed
+- Check Unity's console for specific errors
+
+### Export Takes Too Long
+
+**Problem**: Export is very slow with obfuscation.
+
+**Solution**:
+- Obfuscation adds processing time - this is normal
+- Use a lighter preset for faster processing
+- Reduce number of assemblies to obfuscate
+- Only obfuscate assemblies that really need protection
+
+## Tips
+
+- **Start Light**: Begin with Light preset, only increase if needed
+- **Selective Protection**: Only obfuscate assemblies that need protection
+- **Test First**: Always test obfuscated packages before distributing
+- **Keep Backups**: Store unobfuscated versions for debugging
+- **Document Settings**: Keep track of what preset you used
+- **Performance**: More aggressive = slower export and more performance impact
+- **Compatibility**: Some obfuscation may affect reflection-based code
