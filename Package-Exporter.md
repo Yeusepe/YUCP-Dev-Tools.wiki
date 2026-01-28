@@ -349,6 +349,7 @@ Clickable tabs for each section:
 A button with three dots (⋮) that opens a tools and options menu.
 
 ![Tools Button](https://github.com/user-attachments/assets/a26c3f2c-d86f-4242-9ef4-9e2f4af18194)
+![Tools Details](https://github.com/user-attachments/assets/8325e88e-952e-4f88-ad9e-2cb025b599fb)
 ### Sidebar Toggle (Narrow Mode)
 
 In narrow windows, a button with three lines (|||) appears to open/close the sidebar overlay.
@@ -687,3 +688,1547 @@ The Package Identity section appears at the top of the profile details, right be
 - Include the protocol (http:// or https://)
 - Test the URL in a browser to make sure it works
 - Check for typos in the URL
+
+# Summary Section
+
+## What is the Summary Section?
+
+The Summary section shows you key information about your profile at a glance. It's a quick reference bar that displays important statistics without needing to expand any sections.
+
+## Where to Find It
+
+The summary bar appears directly below the Package Identity section. It's always visible and shows automatically when you select a profile.
+
+![Summary Section](https://github.com/user-attachments/assets/601e7654-db09-4b32-9f89-626420b9ed83)
+
+## What You'll See
+
+The summary bar displays several statistics in a horizontal layout:
+
+- **VER** - Your package version (e.g., "1.0.0")
+- **BUNDLED** - Number of bundled profiles (only shown if you have bundled profiles)
+- **DEPS** - Number of enabled dependencies (only shown if you have dependencies)
+- **SIZE** - Total size of all included assets (e.g., "2.5 MB")
+- **FOLDER** - Where packages will be exported (e.g., "Desktop")
+- **LAST BUILD** - When the package was last exported, or "Never" if never exported
+
+These are separated by vertical lines for easy reading.
+
+## How to Use It
+
+### Viewing Summary Information
+
+1. Select a profile from the sidebar
+2. The summary bar appears automatically below Package Identity
+3. All relevant statistics display immediately
+4. Statistics update automatically when you change profile settings
+
+### Understanding the Statistics
+
+- **Version**: Shows your current package version number
+- **Bundled**: Shows how many profiles are combined in a composite profile
+- **Dependencies**: Shows how many package dependencies are enabled
+- **Size**: Shows the total size of all assets that will be included
+- **Folder**: Shows where your exported packages will be saved
+- **Last Build**: Shows when you last successfully exported this package
+
+**Note**: Some statistics only appear when relevant. For example, "BUNDLED" only shows if you have bundled profiles configured.
+
+## Tips
+
+- **Quick Reference**: Use the summary bar to quickly check profile status
+- **Size Estimation**: The size helps you estimate how long export will take
+- **Last Build**: Check when you last exported to track your releases
+- **Hidden Stats**: Some stats are hidden when not applicable to keep things clean
+
+## Troubleshooting
+
+### Size Shows Zero
+
+**Problem**: Package size displays as 0 bytes.
+
+**Solution**:
+- Make sure you've scanned assets in the Export Inspector
+- Check that assets are included (not excluded) in the Export Inspector
+- Click the refresh button in Export Inspector to rescan
+
+### Last Build Shows "Never"
+
+**Problem**: The last build timestamp says "Never".
+
+**Solution**:
+- This is normal if you haven't exported the package yet
+- Export the package once to update this timestamp
+- It will then show the date and time of your last export
+
+### Statistics Not Updating
+
+**Problem**: Summary stats don't reflect recent changes.
+
+**Solution**:
+- Statistics update automatically, but if they seem stale:
+- Try selecting the profile again
+- Make sure the profile is saved
+- Some changes require rescanning assets (like size)
+
+# Validation Section
+
+## What is the Validation Section?
+
+The Validation section shows you whether your profile is ready to export. It displays errors (that block export), warnings (that don't block but might cause issues), and success messages. It helps you catch problems before exporting.
+
+## Where to Find It
+
+The Validation section appears below the Summary section in the profile details. It's always visible (can't be collapsed) so you can always see if there are any issues.
+
+![Validation Section](https://github.com/user-attachments/assets/d6874ebb-1347-4d81-9c10-9d197d34bbd0)
+
+## What You'll See
+
+### Success Message
+
+When everything is configured correctly, you'll see:
+- A green success message: "Profile is valid and ready to export"
+- This means you can export without any problems
+
+### Error Message
+
+If something is wrong, you'll see:
+- A red error message explaining what's wrong
+- Errors must be fixed before you can export
+- The export button is disabled when there are errors
+
+### Warning Messages
+
+If there are potential issues (but not errors), you'll see:
+- A yellow warning box
+- Lists individual warnings with bullet points
+- Warnings don't block export but may cause issues
+
+## Common Validation Checks
+
+The system checks for:
+
+**Required Information:**
+- Package name must be set
+- Version must be set
+- At least one export folder must be configured
+
+**Data Validity:**
+- Export folders must exist
+- Dependencies must have valid package names
+- Bundled profiles must exist and be valid
+
+## Common Warnings
+
+### Derived FBX Warnings
+
+- **Missing Origin File**: A Derived FBX is missing its base FBX file
+- **Origin Not Found**: The base FBX file doesn't exist at the specified path
+
+### Dependency Warnings
+
+- **Temp/Temporary Folders**: Dependencies containing "temp" or "temporary" (not recommended for distribution)
+- **YUCP Dev Tools**: Dependencies containing "YUCP Dev tools" (not recommended for general distribution)
+
+### Bundled Profile Warnings
+
+- **Circular References**: Bundled profiles create circular dependencies
+- **Missing Profiles**: Referenced bundled profiles don't exist
+
+## How to Use It
+
+### Checking Your Profile Status
+
+1. Select a profile from the sidebar
+2. Look at the Validation section below the Summary
+3. Check the status:
+   - **Green/Success**: Profile is valid, ready to export ✓
+   - **Red/Error**: Profile has errors, must fix before export ✗
+   - **Yellow/Warnings**: Profile is valid but has warnings ⚠
+
+### Fixing Errors
+
+1. Read the error message carefully
+2. It tells you exactly what's wrong
+3. Navigate to the relevant section using the top navigation tabs
+4. Fix the issue
+5. The validation updates automatically
+6. When the error is fixed, you'll see the success message
+
+### Addressing Warnings
+
+1. Review the warnings listed
+2. Decide if they need action:
+   - Some warnings are just informational
+   - Others indicate potential issues you should fix
+3. Fix warnings if needed
+4. Warnings don't block export, but fixing them prevents potential problems
+
+## Tips
+
+- **Auto-Validation**: Validation runs automatically when you change profile settings
+- **Real-Time Updates**: Status updates immediately after you make changes
+- **Error Details**: Error messages explain exactly what's wrong
+- **Warning Context**: Warnings provide context about potential issues
+
+## Troubleshooting
+
+### Profile Shows as Invalid
+
+**Problem**: Validation shows an error but your profile looks correct.
+
+**Solution**:
+- Read the error message carefully. It tells you what's wrong
+- Check that all required fields are filled:
+  - Package name
+  - Version
+  - At least one export folder
+- Verify export folders exist
+- Make sure version follows semantic versioning format (X.Y.Z)
+
+### Warnings Keep Appearing
+
+**Problem**: Warnings persist even after you think you've fixed them.
+
+**Solution**:
+- Some warnings are informational (like temp dependencies) and don't need fixing
+- Check if the warning is actually a problem for your use case
+- Warnings don't need to be fixed to export
+- Review the warning context to understand if action is needed
+
+### Validation Not Updating
+
+**Problem**: Status doesn't change after you fix issues.
+
+**Solution**:
+- Validation updates automatically, but if it seems stuck:
+- Try saving the profile explicitly
+- Select the profile again to refresh
+- Make sure your changes were actually saved
+
+# Export Options
+
+## What are Export Options?
+
+Export Options control how your packages are exported. You can set where packages are saved, enable automatic versioning, include dependencies, and configure other export behavior.
+
+## Where to Find It
+
+The Export Options section appears in the profile details when you click the "Options" tab in the top navigation bar. It's collapsible to save space.
+
+![Export Options Section](https://github.com/user-attachments/assets/0fb2976b-f39f-4c68-8dee-4a65f05f9332)
+
+## What You'll See
+
+### Include Dependencies
+
+A checkbox that, when enabled, includes all dependency files directly in your exported package. This means users don't need to install dependencies separately.
+
+### Recurse Folders
+
+A checkbox that, when enabled, searches all subfolders when collecting assets. If disabled, only top-level assets are included.
+
+### Generate package.json
+
+A checkbox that creates a package.json file with dependency information. This is needed for VPM (VRChat Package Manager) compatibility.
+
+### Auto-Increment Version
+
+A checkbox that automatically increases your version number each time you export. When enabled, you can choose which number to increment.
+
+### What to Bump (Increment Strategy)
+
+A dropdown that appears when Auto-Increment Version is enabled. Choose which version number to increase:
+
+- **Patch** - Increments the last number (1.0.0 → 1.0.1) - Use for bug fixes
+- **Minor** - Increments the middle number (1.0.0 → 1.1.0) - Use for new features
+- **Major** - Increments the first number (1.0.0 → 2.0.0) - Use for breaking changes
+
+An explanation appears below showing what will happen with your current version.
+
+### Custom Rule (Optional)
+
+A field where you can assign a custom version rule if you need special version formatting. Leave empty to use standard semantic versioning.
+
+### Output Path
+
+A text field showing where exported packages will be saved. You can type a path or click "Browse" to select a folder.
+
+## How to Use It
+
+### Setting Where Packages Are Saved
+
+1. Expand the Export Options section
+2. Click the "Browse" button next to Output Path
+3. Select the folder where you want packages saved
+4. The path is saved and used for all exports
+5. If left empty, packages save to your Desktop
+
+### Enabling Automatic Versioning
+
+1. Expand Export Options section
+2. Check "Auto-Increment Version"
+3. Select which number to increment from the dropdown:
+   - **Patch** - For bug fixes (1.0.0 → 1.0.1)
+   - **Minor** - For new features (1.0.0 → 1.1.0)
+   - **Major** - For major changes (1.0.0 → 2.0.0)
+4. Each time you export, the version increases automatically
+
+### Including Dependencies in Package
+
+1. Expand Export Options section
+2. Check "Include Dependencies"
+3. When you export, all dependency files are bundled into the package
+4. Users don't need to install dependencies separately
+5. This increases package size but simplifies installation
+
+### Using Custom Version Rules
+
+If you need special version formatting:
+
+1. Create a Custom Version Rule asset (if you have one)
+2. Expand Export Options section
+3. Enable Auto-Increment Version
+4. Assign your custom rule to the "Custom Rule" field
+5. Your custom rule handles the version formatting
+
+### Enabling Folder Recursion
+
+1. Expand Export Options section
+2. Check "Recurse Folders"
+3. When collecting assets, all subfolders are searched
+4. If unchecked, only top-level assets are included
+
+### Generating package.json
+
+1. Expand Export Options section
+2. Check "Generate package.json"
+3. A package.json file is created during export
+4. This is required for VPM compatibility
+
+## Tips
+
+- **Version Strategy**: Use Patch for fixes, Minor for features, Major for breaking changes
+- **Output Path**: Use relative paths for portability between different computers
+- **Dependencies**: Including dependencies makes packages larger but easier to install
+- **Recurse Folders**: Disable if you only want top-level assets from folders
+
+## Troubleshooting
+
+### Version Not Incrementing
+
+**Problem**: Auto-increment is enabled but version doesn't change when exporting.
+
+**Solution**:
+- Make sure an increment strategy is selected (Patch, Minor, or Major)
+- Verify your version format is valid (should be X.Y.Z like 1.0.0)
+- Make sure the profile is saved before exporting
+
+### Packages Export to Wrong Location
+
+**Problem**: Packages save somewhere other than expected.
+
+**Solution**:
+- Check that the output path exists and you have write permissions
+- Verify the path is correct (absolute or relative)
+- If the path is invalid, packages default to your Desktop
+
+### Dependencies Not Included
+
+**Problem**: "Include Dependencies" is checked but dependencies aren't in the package.
+
+**Solution**:
+- Make sure dependencies are enabled in the Dependencies section
+- Verify dependency files actually exist
+- Try rescanning assets in the Export Inspector
+
+# Custom Versioning
+
+## What is Custom Versioning?
+
+Custom versioning lets you control how version numbers are formatted and incremented when you export packages. By default, the exporter uses **semantic versioning** (e.g. 1.0.0 → 1.0.1). If your project uses a different format—such as Unity-style versions (2023.2.1f1), date-based versions (2024.11.04), or versions with a prefix (v1.0.0)—you can create a **Custom Version Rule** so the exporter bumps versions correctly.
+
+## When to Use It
+
+Use custom versioning when:
+
+- Your version format is not standard major.minor.patch (e.g. 1.0.0).
+- You use Unity-style versions (year.major.minor + letter, e.g. 2023.2.1f1).
+- You use calendar or date-based versions.
+- You use a prefix (e.g. v1.0.0) or suffixes (e.g. 1.0.0-rc1, 1.0.0-alpha.1).
+- You use build numbers (e.g. BUILD0042) or other custom formats.
+
+If you only use standard semantic versioning (1.0.0), you can leave the Custom Rule field empty.
+
+## Where to Find It
+
+- **In a profile**: Open a profile, go to the **Options** tab, expand **Export Options**, and use the **Custom Rule (Optional)** field. You need **Auto-Increment Version** enabled to use a custom rule.
+- **In the Project**: Custom Version Rules are assets. Create them via **Assets → Create → YUCP → Custom Version Rule**, or from the **Create** button next to the Custom Rule field in Export Options.
+
+## Creating a Custom Version Rule
+
+### From the Package Exporter
+
+1. Open your export profile and go to the **Options** tab.
+2. Expand **Export Options** and enable **Auto-Increment Version**.
+3. Click the **Create** button next to the Custom Rule field.
+4. Choose a folder and name for the new rule asset.
+5. The new rule is created and assigned to the profile. You can then configure it (see below).
+
+### From the Project Window
+
+1. In the Project window, right-click where you want the rule.
+2. Choose **Create → YUCP → Custom Version Rule**.
+3. Name the asset (e.g. MyVersionRule).
+4. Assign it to a profile in Export Options if needed.
+
+## Configuring a Custom Rule
+
+Select the Custom Version Rule asset in the Project window to edit it in the Inspector.
+
+### Basic Settings
+
+- **Rule Name** – Internal identifier (lowercase, no spaces). Used when the exporter applies the rule.
+- **Display Name** – Name shown in the UI.
+- **Description** – What the rule does (e.g. “Unity-style version bump”).
+
+### Pattern and Behavior
+
+- **Regex Pattern** – A pattern that matches your version string. It must capture the parts that change (e.g. major, minor, patch). If you are not comfortable writing patterns, use or duplicate one of the built-in examples (see Examples folder in the package).
+- **Rule Type** – How the version is incremented:
+  - **Semver** – Standard major.minor.patch (e.g. 1.0.0 → 1.0.1).
+  - **DottedTail** – Increment the last part of a dotted version (e.g. 1.2.9 → 1.2.10).
+  - **WordNum** – Word plus number (e.g. BUILD042 → BUILD043).
+  - **Build** – Four-part version: major.minor.patch.build.
+  - **CalVer** – Date-based (year.month.day).
+  - **Number** – Single number (e.g. 42 → 43, or 007 → 008 with padding).
+  - **Custom** – For advanced, code-based rules (see Advanced below).
+- **Supports Parts** – Whether the rule understands major/minor/patch (so Patch/Minor/Major buttons work).
+- **Preserve Padding** – Keep leading zeros (e.g. 007 → 008).
+
+### Testing
+
+- **Example Input** – A sample version string (e.g. 2023.2.1f1).
+- **Example Output** – What you expect after a bump (e.g. 2023.2.2f1).
+- **Test Rule** – Runs the rule on the example input. Use this to verify before assigning to a profile.
+- **Register Rule** – Registers the rule so the exporter can use it. Usually done automatically when you assign the rule to a profile.
+
+## Built-in Rule Types (Plain Language)
+
+| Type        | Use case                         | Example change        |
+|------------|-----------------------------------|------------------------|
+| **Semver** | Standard 1.0.0 style              | 1.0.0 → 1.0.1 (patch) |
+| **DottedTail** | Last number in a dotted list   | 1.2.9 → 1.2.10        |
+| **WordNum**   | Word + number                  | BUILD001 → BUILD002    |
+| **Build**     | Four-part version              | 1.0.0.0 → 1.0.0.1     |
+| **CalVer**    | Date-based (year.month.day)    | 2025.11.3 → 2025.11.4 |
+| **Number**    | Single number                  | 42 → 43                |
+
+Choosing the right type and pattern ensures the bump (patch/minor/major where supported) does what you expect.
+
+## Example Use Cases (No Regex Required)
+
+The Package Exporter includes example rule assets you can use or duplicate:
+
+- **Unity-style** – Versions like 2023.2.1f1 (year.major.minor + letter).
+- **Prefixed** – Versions like v1.0.0 (keeps the “v” when bumping).
+- **Date-based** – Versions like 2024.11.04 (day increments).
+- **Build number** – Versions like BUILD0042 (number with padding).
+- **Release candidate** – Versions like 1.0.0-rc1 → 1.0.0-rc2.
+- **Alpha** – Versions like 1.0.0-alpha.1 → 1.0.0-alpha.2.
+
+To use an example: assign the example rule asset to **Custom Rule (Optional)** in Export Options. To adapt one: duplicate the asset, rename it, and adjust Rule Name, pattern, and Example Input/Output as needed.
+
+## Using a Custom Rule in a Profile
+
+1. Open the profile and go to the **Options** tab.
+2. Expand **Export Options** and enable **Auto-Increment Version**.
+3. In **Custom Rule (Optional)**, assign your Custom Version Rule asset (drag-and-drop or object picker).
+4. Leave it empty to use standard semantic versioning.
+5. Use the Patch / Minor / Major controls (when the rule supports them) to choose what to bump on export.
+
+The summary under the version field shows how the next version will look with the current rule.
+
+## Testing Your Rule
+
+### In the Inspector
+
+1. Select the Custom Version Rule asset.
+2. Set **Example Input** to a real version string you use.
+3. Set **Example Output** to what you expect after one bump.
+4. Click **Test Rule**.
+5. If the result matches your expectation, the rule is working for that example.
+
+### In the Package Exporter
+
+1. Assign the rule to a profile and enable Auto-Increment Version.
+2. Use the Patch / Minor / Major buttons next to the Version field.
+3. Check that the version in the profile updates as you expect.
+
+## Bulk Editing
+
+In the Bulk Editor you can set the **Custom Version Rule** for multiple profiles at once. Use it to apply the same rule to several profiles in one go.
+
+## Tips
+
+- Start from an example rule and change only what you need.
+- Always set Example Input/Output and use **Test Rule** before relying on a new rule.
+- Use a clear, unique **Rule Name** (lowercase, no spaces).
+- If you use regex, test the pattern separately (e.g. on a regex tester) to ensure it matches your version strings.
+- Custom rules are assets: you can share them with your team or reuse them across projects.
+
+## Troubleshooting
+
+### Rule not found or not applied
+
+- Select the rule asset and click **Register Rule** in the Inspector.
+- Ensure **Rule Name** has no spaces or special characters (use lowercase and underscores).
+- Restart Unity if the rule still does not appear after registering.
+
+### Wrong version after bump
+
+- Check that **Regex Pattern** matches your version string and captures the right parts.
+- Ensure **Rule Type** matches your format (e.g. Semver for 1.0.0, CalVer for dates).
+- Verify **Example Input** and **Example Output** and run **Test Rule** again.
+
+### Test Rule fails
+
+- Compare the actual result with **Example Output**.
+- If you use padding (e.g. 007), ensure **Preserve Padding** is set correctly.
+- Confirm the rule type supports your version structure.
+
+## Advanced: Code-Based Rules
+
+For version logic that cannot be expressed with the built-in types and a pattern, you can use the **Custom** rule type and implement the behavior in code. That requires creating a script that extends the Custom Version Rule type. For details and examples, see the developer documentation (e.g. CUSTOM_VERSION_RULES.md in the package or your project’s docs).
+
+# Folders Section
+
+## What is the Folders Section?
+
+The Folders section lets you choose which folders in your Unity project should be included when exporting the package. You can add multiple folders, and the exporter will collect all assets from those locations.
+
+## Where to Find It
+
+The Folders section appears in the profile details when you click the "Folders" tab in the top navigation bar. It's collapsible to save space.
+
+![Folders Section](https://github.com/user-attachments/assets/9dc5ff06-81b6-4ca7-a187-0901aa942ff8)
+
+## What You'll See
+
+### Folder List
+
+A list showing all folders you've added for export. Each folder shows:
+- The full path to the folder
+- A × button to remove it
+
+### Add Folder Button
+
+A "+ Add Folder" button that opens a folder picker.
+
+### Warning Message
+
+If no folders are added, you'll see a warning: "No folders added. Add folders to export."
+
+## How to Use It
+
+### Adding an Export Folder
+
+1. Expand the Folders section
+2. Click the "+ Add Folder" button
+3. A folder browser opens
+4. Navigate to the folder you want to include
+5. Select the folder
+6. It appears in the list
+7. All assets from that folder will be included in the export
+
+### Removing an Export Folder
+
+1. Expand the Folders section
+2. Find the folder you want to remove in the list
+3. Click the × button on that folder
+4. The folder is removed immediately
+5. Assets from that folder won't be included in future exports
+
+### Adding Multiple Folders
+
+You can add as many folders as you need:
+
+1. Click "+ Add Folder" to add the first folder
+2. Click "+ Add Folder" again to add more
+3. All folders' assets are combined in the export
+4. Folders can be from different locations in your project
+
+### Reordering Folders
+
+You can change the order of folders:
+
+1. Click and hold on a folder item
+2. Drag it to a new position
+3. Release to drop it
+4. The new order is saved
+
+## Folder Paths
+
+### Supported Path Formats
+
+- **Relative Paths**: `Assets/MyPackage/Scripts` - Recommended for portability
+- **Absolute Paths**: Full system paths - Not recommended (breaks on other computers)
+- **Package Paths**: `Packages/com.example.package` - For including package folders
+
+### Path Validation
+
+- Folders must exist in your project
+- Paths are checked when you add them
+- Invalid paths show error messages
+
+## Tips
+
+- **Multiple Folders**: Add multiple folders to combine assets from different locations
+- **Nested Folders**: If "Recurse Folders" is enabled in Export Options, adding a parent folder includes all subfolders
+- **Package Folders**: You can include folders from installed packages
+- **Relative Paths**: Use relative paths so your profiles work on different computers
+
+## Troubleshooting
+
+### Folder Not Found Error
+
+**Problem**: You get an error saying the folder doesn't exist.
+
+**Solution**:
+- Check that the folder path is correct
+- Make sure the folder exists in your project
+- Use Unity's folder picker (Browse button) to ensure you get the right path
+
+### Assets Not Included
+
+**Problem**: You added a folder but assets from it aren't in the export.
+
+**Solution**:
+- Check if "Recurse Folders" is enabled in Export Options (if using subfolders)
+- Make sure assets aren't excluded in the Export Inspector
+- Try rescanning assets after adding the folder
+
+### Can't Remove Folder
+
+**Problem**: The × button doesn't work to remove a folder.
+
+**Solution**:
+- Make sure the folder item is visible
+- Try clicking directly on the × button
+- Refresh the section if needed (collapse and expand)
+
+# Bundled Profiles
+
+## What are Bundled Profiles?
+
+Bundled Profiles let you combine multiple export profiles into one package. You can either merge all assets into a single package, or export multiple packages at the same time. This is useful for creating composite packages or managing related packages together.
+
+## Where to Find It
+
+The Bundled Profiles section appears in the profile details when you have bundled profiles configured. It's accessible via the top navigation bar and is collapsible.
+
+![Bundled Profiles Section](https://github.com/user-attachments/assets/4eef218a-2be5-4a14-9277-95546b5b0593)
+
+## What You'll See
+
+### Bundled Profiles List
+
+A list showing all profiles you've bundled. Each profile shows:
+- The profile name
+- A × button to remove it
+
+### Add Bundled Profile Button
+
+A "+ Add Bundled Profile" button that opens a profile picker.
+
+### Profile Picker
+
+When you click "Add Bundled Profile", a picker appears showing:
+- A search field to find profiles
+- A list of all available profiles with checkboxes
+- "Add" button to add selected profiles
+- "Cancel" button to close without adding
+
+### Export Mode Options
+
+When you have bundled profiles, you can choose how to export them:
+- **Bundle** - Combine all assets into one package
+- **Side-by-Side** - Export each profile as a separate package simultaneously
+
+## How to Use It
+
+### Adding Bundled Profiles
+
+1. Expand the Bundled Profiles section
+2. Click "+ Add Bundled Profile"
+3. A profile picker overlay appears
+4. Optionally search for profiles using the search field
+5. Check the profiles you want to bundle
+6. Click "Add"
+7. The profiles appear in your bundled profiles list
+8. The picker closes
+
+### Removing Bundled Profiles
+
+1. Expand the Bundled Profiles section
+2. Find the profile you want to remove
+3. Click the × button on that profile card
+4. The profile is removed from the bundle
+5. Changes save automatically
+
+### Choosing Export Mode
+
+When you have bundled profiles, choose how to export them:
+
+**Bundle Mode:**
+- All assets from bundled profiles are merged into one package
+- Use this when you want a single unified package
+- Result: One package file containing everything
+
+**Side-by-Side Mode:**
+- Each bundled profile exports as a separate package
+- All packages are created at the same time
+- Use this when you want multiple related packages
+- Result: Multiple package files, one per bundled profile
+
+### Creating Composite Packages
+
+Here's a common workflow:
+
+1. Create a main profile for your complete package
+2. Create separate profiles for different components (e.g., Scripts, Prefabs, Materials)
+3. Add those component profiles as bundled profiles to your main profile
+4. Configure the main profile's settings (name, version, etc.)
+5. Export the main profile
+6. All assets from bundled profiles are included in one package
+
+## Bundle vs Side-by-Side
+
+### Bundle Mode
+
+**What it does**: Combines all assets from all bundled profiles into one package.
+
+**When to use**: When you want a single unified package containing everything.
+
+**Result**: One package file with all assets merged together.
+
+### Side-by-Side Mode
+
+**What it does**: Exports each bundled profile as its own separate package.
+
+**When to use**: When you want to create multiple related packages at once.
+
+**Result**: Multiple package files, one for each bundled profile.
+
+## Tips
+
+- **Organization**: Use bundled profiles to organize large packages into manageable pieces
+- **Modularity**: Create reusable sub-profiles that you can combine in different ways
+- **Efficiency**: Use side-by-side mode to export multiple packages at once
+- **Dependencies**: Each bundled profile can have its own dependencies
+
+## Troubleshooting
+
+### Profile Not Available in Picker
+
+**Problem**: A profile doesn't appear in the picker overlay.
+
+**Solution**:
+- Make sure the profile exists and is valid
+- Check that the profile isn't already bundled
+- The current profile is excluded from the picker (you can't bundle a profile with itself)
+
+### Bundled Assets Not Included
+
+**Problem**: Assets from bundled profiles aren't in the exported package.
+
+**Solution**:
+- Verify bundled profiles are properly added to the list
+- Check that export mode is set correctly (Bundle vs Side-by-Side)
+- Make sure bundled profiles have export folders configured
+- Try rescanning assets in the Export Inspector
+
+### Circular Reference Warning
+
+**Problem**: You see a warning about circular bundled profile references.
+
+**Solution**:
+- Don't bundle profiles that bundle each other
+- Check the dependencies between bundled profiles
+- Resolve any circular references by reorganizing your profiles
+
+# Export Inspector
+
+## What is the Export Inspector?
+
+The Export Inspector shows you all the assets that will be included in your package export. It's like a preview before you export - you can see every file and folder, decide what to include or exclude, and make sure you're exporting exactly what you want.
+
+## Where to Find It
+
+The Export Inspector appears in the profile details when you click the "Files" tab in the top navigation bar. It's collapsible and can be resized to give you more or less space to work with.
+
+![Export Inspector Section](https://github.com/user-attachments/assets/47baece5-bff9-4f6b-8276-15d66e8f2bfd)
+
+## What You'll See
+
+### Section Header
+
+- Shows "Export Inspector" with the number of assets found
+- Click to expand or collapse the section
+- A refresh button (⟳) lets you manually rescan assets
+
+### Help Information
+
+When you first open the Export Inspector, you'll see helpful text explaining:
+- The Export Inspector shows all assets from your export folders
+- You can scan to discover assets
+- You can deselect unwanted items
+- You can add folders to a permanent ignore list
+
+### Asset Statistics
+
+After scanning, you'll see a summary showing:
+- Total number of files
+- Total number of folders
+- File size breakdown by type
+- Distribution of different asset types
+
+### Derived FBX Summary
+
+If you have any Derived FBX assets configured, you'll see a message showing how many are marked for export.
+
+### Filters Section
+
+**Search Field**
+- Type here to filter assets by name or path
+- Results update as you type
+- Case-insensitive search
+
+**Clear Button**
+- Click to clear your search filter
+
+**Source Profile Filter** (for bundled profiles)
+- If you're using bundled profiles, you can filter by which profile the assets came from
+- Select "All" to see everything
+
+**Filter Toggles**
+- "Show Only Included" - Shows only assets that are checked (will be exported)
+- "Show Only Excluded" - Shows only assets that are unchecked (won't be exported)
+- "Show Only Derived" - Shows only Derived FBX assets
+
+### Asset List
+
+**List Header**
+- Shows "Discovered Assets"
+- "Include All" button - Checks all visible assets
+- "Exclude All" button - Unchecks all visible assets
+
+**Asset Tree**
+Assets are shown in a tree structure, just like in Unity's Project window:
+
+- **Folders** show with folder icons
+  - Click the arrow (▸) to expand, (▾) to collapse
+  - Shows how many assets are inside
+  - Click the folder name to find it in Unity's Project window
+  - "Edit" button appears if the folder has a .yucpignore file
+  - "Ignore" button adds the folder to permanent ignore list
+
+- **Files** show with file type icons
+  - Checkbox to include/exclude from export
+  - Click the file name to find it in Unity's Project window
+  - Hover to see the full file path
+
+### Permanent Ignore List
+
+At the bottom, you'll see folders you've permanently ignored:
+- These folders won't appear in future scans
+- Click × to remove a folder from the ignore list
+- "+ Add Folder to Ignore List" button lets you add more
+
+## How to Use It
+
+### Scanning for Assets
+
+1. First, make sure you've added export folders in the Folders section
+2. Click the "Files" tab to open the Export Inspector
+3. The section expands and automatically scans for assets
+4. Wait for the scan to complete
+5. You'll see all discovered assets in a tree view
+
+**To rescan manually:**
+- Click the refresh button (⟳) in the section header
+- This updates the asset list if you've added or removed files
+
+### Filtering Assets
+
+**By Name or Path:**
+1. Type in the search field
+2. The list filters as you type
+3. Click "Clear" to remove the filter
+
+**By Inclusion Status:**
+- Check "Show Only Included" to see only assets that will be exported
+- Check "Show Only Excluded" to see only assets that won't be exported
+- Uncheck both to see everything
+
+**By Type:**
+- Check "Show Only Derived" to see only Derived FBX assets
+
+**By Source Profile** (for bundled profiles):
+- Use the dropdown to filter by which bundled profile the assets came from
+- Select "All" to see everything
+
+### Including or Excluding Assets
+
+**Single Asset:**
+1. Find the asset in the tree
+2. Check the box to include it, or uncheck to exclude it
+3. The change saves automatically
+
+**Multiple Assets:**
+1. Use filters to show only the assets you want to change
+2. Click "Include All" to check all visible assets
+3. Or click "Exclude All" to uncheck all visible assets
+4. Only the currently visible/filtered assets are affected
+
+### Navigating the Asset Tree
+
+1. Click the arrow (▸) next to folders to expand them
+2. Click the arrow (▾) to collapse folders
+3. Click any folder or file name to find it in Unity's Project window
+4. Scroll through the list if you have many assets
+
+### Permanently Ignoring Folders
+
+If there are folders you never want to export:
+
+1. Find the folder in the asset tree
+2. Click the "Ignore" button on that folder
+3. The folder is added to the permanent ignore list
+4. It and its contents won't appear in future scans
+
+**To remove from ignore list:**
+1. Find the folder in the "Permanent Ignore List" section
+2. Click the × button
+3. The folder will appear in scans again
+
+### Editing .yucpignore Files
+
+Some folders may have a .yucpignore file (like .gitignore):
+
+1. Find the folder with the .yucpignore file
+2. Click the "Edit" button on that folder
+3. The file opens in your default text editor
+4. Edit the ignore patterns
+5. Save the file
+6. Click the refresh button to rescan and apply changes
+
+### Resizing the Inspector
+
+You can make the asset list taller or shorter:
+
+1. Expand the Export Inspector section
+2. Move your mouse over the bottom edge of the asset list
+3. The cursor changes to a resize icon
+4. Click and drag up or down
+5. Release to save the new height
+6. The height is saved for each profile separately
+
+## Tips
+
+- **Auto-Scan**: The inspector automatically scans when you open it
+- **Combine Filters**: Use multiple filters together for precise control
+- **Bulk Changes**: Use filters + Include/Exclude All buttons for quick bulk changes
+- **Ignore List**: Use the permanent ignore list for folders you never want to export
+- **Tree Navigation**: Expand all to see everything, collapse to focus on specific areas
+
+## Troubleshooting
+
+### No Assets Appearing
+
+**Problem**: The Export Inspector is empty with no assets showing.
+
+**Solution**:
+- Make sure you've added export folders in the Folders section
+- Click the refresh button (⟳) to rescan
+- Check if your filters are too restrictive - clear all filters
+- Verify that your folders actually contain assets
+
+### Scan Never Completes
+
+**Problem**: The scan seems to hang and never finishes.
+
+**Solution**:
+- Check Unity's console for any error messages
+- Make sure your folder paths are valid
+- Try clicking the refresh button again
+- Verify that Unity can access the folders
+
+### Can't Resize the Inspector
+
+**Problem**: You can't drag to resize the inspector height.
+
+**Solution**:
+- Make sure the Export Inspector section is expanded
+- Hover directly over the bottom edge of the asset list
+- Try clicking and dragging slowly
+- Make sure the profile is saved
+
+# Derived FBXs
+## Overview
+
+Derived FBXs are a powerful feature that allows you to distribute modifications to 3D models (FBX files) without including the original large asset files. Instead, only the differences (binary patches) are stored, creating lightweight packages that can be applied to users' existing base assets.
+
+Imagine you have two nearly identical LEGO structures. Instead of sending someone the entire rebuilt structure, you just give them instructions: **"Remove the 3 red bricks from the left side and add 2 blue bricks to the top."** That's exactly what a Derived FBX does!
+
+### The Normal Way (Without Derived FBX)
+
+**Like sending the entire rebuilt LEGO structure:**
+- You modify a 3D model (like changing a red shirt to blue)
+- You include the ENTIRE modified model file in your package
+- The file might be 50MB or larger
+- Users have to download the whole 50MB file
+- Even though 49MB of it is exactly the same as what they already have
+
+**Example:** You want to share a blue version of a red shirt model
+- You send: The entire 50MB shirt file (red shirt → blue shirt)
+- User downloads: 50MB
+- User already has: The red shirt (but still downloads everything)
+
+### The Derived FBX Way
+
+**Like sending just the LEGO change instructions:**
+- You modify a 3D model (change red shirt to blue)
+- The system creates a tiny "instruction file" that says: "Change the red color to blue"
+- This instruction file is maybe 1MB (instead of 50MB!)
+- Users already have the original model (the red shirt)
+- When they install your package, the instructions apply to their existing model
+- Their red shirt becomes a blue shirt!
+
+**Example:** Same blue shirt scenario
+- You send: A 1MB instruction file that says "make it blue"
+- User downloads: Just 1MB
+- User already has: The red shirt
+- Result: Their red shirt becomes blue (using your instructions)
+
+**It's like:**
+- **Normal way:** Sending someone a complete photo album when you only changed one photo
+- **Derived FBX way:** Sending them a note saying "replace photo #5 with this new one"
+
+**Or:**
+- **Normal way:** Mailing someone an entire book when you only changed one chapter
+- **Derived FBX way:** Mailing them a small insert page with the new chapter
+
+### Why This Matters
+
+**For You (Package Creator):**
+- ✅ Your package is tiny (1MB instead of 50MB)
+- ✅ Faster uploads and downloads
+- ✅ You don't need permission to share the original model
+- ✅ You can create multiple color variants easily
+
+**For Users:**
+- ✅ Fast downloads (1MB vs 50MB)
+- ✅ They use their existing model (no duplicate files)
+- ✅ Easy to install (just applies your changes)
+- ✅ Can have multiple variants of the same base model
+
+### The Magic
+
+The system automatically:
+1. Compares your modified model to the original
+2. Finds what's different (like "color changed from red to blue")
+3. Creates a tiny instruction file with just those differences
+4. Packages that instruction file (not the whole model)
+5. When users install, it applies your instructions to their original model
+
+## Visual Workflow
+
+1. **You Have**: Original FBX (user's asset)
+2. **You Modify**: Create your version (blue shirt)
+3. **System Creates**: Binary patch (difference file)
+4. **Package Contains**: Just the patch (tiny file)
+5. **User Installs**: Patch applies to their original
+6. **Result**: User gets your modified version
+
+### Key Benefits
+
+- **Small Package Sizes**: Only differences are stored, not entire models
+- **Legal Compliance**: Don't need to redistribute original assets
+- **Efficient Distribution**: Faster downloads and smaller storage
+- **Flexible**: Multiple patches can target the same base asset
+
+### Use Cases
+
+- Modifying purchased assets you can't redistribute
+- Creating variants of existing models
+- Sharing incremental updates to large models
+- Distributing modifications to protected assets
+
+## How It Works
+
+The process is straightforward:
+
+1. **You start with**: An original FBX model (the "base")
+2. **You modify it**: Make your changes (colors, textures, geometry, etc.)
+3. **System calculates**: The differences between original and your version
+4. **Patch is created**: A small file containing only those differences
+5. **Package includes**: Just the patch file (not the whole model!)
+6. **User installs**: Their original model + your patch = your modified version
+
+## Why You Can’t Get the Original FBX From a Derived FBX (Without the Original)
+
+### The Core Idea
+
+A **Derived FBX** in the Package Exporter is not a full 3D model file. What gets stored and distributed is a **binary patch.** Only the *differences* between the original (base) FBX and your modified version. The original FBX itself is never included in the package.
+
+So:
+
+- **You have:** a small patch file (e.g. `.hdiff`) + metadata (names, base GUIDs, etc.).
+- **You don’t have:** the full base FBX or the full modified FBX as standalone files in the package.
+
+That’s why you can’t “extract” or “reconstruct” the original FBX from the derived FBX: the derived FBX *is* the patch. The original isn’t stored anywhere in the package.
+---
+
+### What the Patch Actually Contains
+
+The system uses **HDiffPatch** (see `HDiffPatchWrapper.cs`, `PatchBuilder.cs`):
+
+1. **CreateDiff** compares the base FBX and the modified FBX byte-by-byte.
+2. It writes a **.hdiff** file that only stores:
+   - **Instructions** like “at offset X, replace these bytes with those” or “insert this block here.”
+   - **Metadata** such as the expected base file size (`oldSize`) and resulting size (`newSize`).
+
+It does **not** store:
+
+- The full base FBX.
+- The full modified FBX.
+
+So the patch is literally “how to change the base into the modified version.” Without the base, those instructions can’t be applied.
+
+---
+
+### Why “Reconstructing” the Original Is Impossible
+
+1. **The package never contains the original**  
+   By design, only the patch (and metadata) are exported. The base FBX stays in the author’s project and is not distributed.
+
+2. **The patch alone is incomplete**  
+   It only describes *deltas*. It’s like having a list of edits without the document. You can’t recover the original document from the edit list alone.
+
+3. **The patch is one-way**  
+   HDiff is built to go **base + patch → modified**. There is no supported “reverse” operation that goes **modified + patch → base**. Even if you had the modified FBX (which you don’t, in the package), the format doesn’t give you a way to undo the patch and get the original.
+
+4. **You don’t even have the full modified FBX in the package**  
+   The package stores the patch, not the complete derived model. So you neither have the base nor the full modified file to work from.
+
+**Bottom line:** without the original (base) FBX, you cannot apply the patch, and you cannot reconstruct either the base or the full derived FBX from what’s in the package.
+
+---
+
+### Failsafes (How the System Enforces This)
+
+The codebase adds several checks so that the base is required and that you can’t quietly use the wrong file:
+
+#### 1. Base FBX is required
+
+- **Export:** You must assign at least one base FBX. The UI shows an error if none is configured (`"REQUIRED: Add at least one base FBX"`).
+- **Validation:** The exporter checks that the base exists before creating the patch (`PatchBuilder.CreateHdiffFile`).
+- **Apply:** When applying the patch (e.g. in `DerivedFbxBuilder`), the base must be found via GUID. If the base is missing, patch application fails with clear errors.
+
+So the workflow simply won’t run without a base.
+
+#### 2. Base file hash (when using encrypted patches)
+
+For the encrypted patch path, the system stores a **SHA256 hash** of the base FBX. When applying:
+
+- It hashes the user’s base FBX.
+- It compares that to the stored `baseHash`.
+- If they don’t match, it **rejects** patch application (`DerivedFbxBuilder`: *"Base FBX hash mismatch"*).
+
+So you can’t use a different file (e.g. another model) as “base” and still apply the patch. Only the exact same base file is accepted.
+
+#### 3. Base file size (HDiff format)
+
+The patch format stores **expected base size** (`oldSize`) and **resulting size** (`newSize`). The HDiff apply logic expects the base file to have that exact size. If the base is different (wrong file, different version, corrupted), the apply step can fail or produce invalid output. That’s another inherent check that the “right” base is used.
+
+#### 4. Base must exist on disk
+
+Before creating the patch and when applying it, the code checks that the base FBX file exists at the resolved path. If it’s missing (deleted, moved, not installed), the process stops with an error instead of silently continuing.
+
+#### 5. No silent misuse
+
+The apply step uses **HPatch** (from HDiffPatch). If the base is wrong or missing, you get explicit failures (e.g. file-not-found, hash mismatch, or apply errors) rather than silently creating a broken FBX. The failsafes are there to **prevent** applying patches without the correct original.
+
+| Question | Answer |
+|----------|--------|
+| Can I get the original FBX from the derived FBX? | **No.** The “derived FBX” in the package is the patch, not a full model. |
+| What *is* in the package? | The patch (`.hdiff` or encrypted variant) + metadata (base GUIDs, names, etc.). |
+| Can I apply the patch without the base? | **No.** The patch is only a set of changes. You must have the base. |
+| Can I “reverse” the patch to get the original? | **No.** The format is one-way (base + patch → modified). |
+| What if I use a different FBX as base? | Hash check (when used) and size check prevent that; apply fails. |
+| Does the package ever include the original? | **No.** By design, the original is never exported. |
+
+
+## Accessing Derived FBX Settings
+
+![Derived FBX Inspector](https://github.com/user-attachments/assets/4bf73361-05f0-4a9e-ae04-d8ca1e986359)
+
+### Unity Inspector Integration
+
+Derived FBX settings are configured in Unity's standard FBX Import Settings Inspector:
+
+1. Select an FBX file in Project window
+2. Inspector shows FBX import settings
+3. Scroll to bottom to find **"YUCP Import Options"** section
+4. Configure Derived FBX settings there
+
+
+## FBX Inspector UI Elements
+
+### YUCP Import Options Section
+
+**Section Header**
+- **Type**: Label
+- **Text**: "YUCP Import Options"
+- **Style**: Bold label
+
+**Help Box**
+- **Type**: HelpBox
+- **Message Type**: Info
+- **Text**: "Configure how this asset is exported as a lightweight derived FBX package. Derived FBXs allow you to distribute modifications without including the original large assets."
+
+### Main Configuration Card
+
+**Export as Derived FBX Toggle**
+- **Type**: ToggleLeft
+- **Label**: "Export as Derived FBX"
+- **Location**: Card header
+- **Purpose**: Enable/disable Derived FBX export for this asset
+- **Behavior**: 
+  - When enabled, shows configuration options
+  - When disabled, asset exports normally
+
+### Source Section
+
+**Section Header**
+- **Type**: Label
+- **Text**: "Source"
+- **Style**: Mini bold label
+
+**Base FBX List**
+
+Each base FBX is displayed with:
+
+**Base FBX ObjectField**
+- **Type**: ObjectField
+- **Label**: "Base FBX {number}"
+- **Tooltip**: "A base FBX that this derived asset can be reconstructed from."
+- **Purpose**: Select base FBX asset
+- **Behavior**: 
+  - Drag and drop FBX asset
+  - Or click to browse
+  - Stores GUID reference
+
+**Remove Button**
+- **Type**: Button
+- **Text**: "Remove"
+- **Width**: 70px
+- **Purpose**: Remove base FBX from list
+137-142`
+
+**Error Message**
+- **Type**: HelpBox
+- **Message Type**: Error
+- **Text**: "REQUIRED: Add at least one base FBX. This patch will store ONLY the differences between your file and each base."
+- **Visibility**: Shown when no base FBX configured
+
+**Help Text**
+- **Type**: Label (help text style)
+- **Text**: "Add one or more base FBXs. The installer will use the first compatible base it finds."
+- **Visibility**: Shown when base FBXs exist
+
+**Add Base FBX Button**
+- **Type**: Button
+- **Text**: "Add Base FBX"
+- **Height**: 22px
+- **Purpose**: Add another base FBX slot
+- **Behavior**: Adds empty slot to list
+
+### Package Metadata Section
+
+**Section Header**
+- **Type**: Label
+- **Text**: "Package Metadata"
+- **Style**: Mini bold label
+
+**Display Name Field**
+- **Type**: TextField
+- **Label**: "Display Name"
+- **Tooltip**: "The name used for this patch in the package installer."
+- **Purpose**: User-friendly name for the patch
+- **Default**: File name without extension
+- **Help Text**: "The user-friendly name shown in the installer (e.g., 'Blue Shirt Variant')."
+
+**Category Field**
+- **Type**: TextField
+- **Label**: "Category"
+- **Tooltip**: "Group this patch under a category in the package installer."
+- **Purpose**: Organize patches in installer
+- **Help Text**: "Organizes patches in the installer (e.g., 'Clothes/Shirts')."
+
+### Advanced Settings
+
+**Advanced Settings Foldout**
+- **Type**: Foldout
+- **Label**: "Advanced Settings"
+- **Purpose**: Show/hide advanced options
+- **State**: Saved in SessionState
+
+**Reference Handling Section**
+
+**Replace Original References Toggle**
+- **Type**: Toggle
+- **Label**: "Replace Original References"
+- **Tooltip**: "After generating the derived FBX, automatically update all scene/prefab references to point to this new file instead of the original."
+- **Purpose**: Automatically update references after patch generation
+- **Help Text**: "When enabled, Unity will update all scenes and prefabs to use THIS patch file instead of the Original FBX. Useful if you want to seamlessly swap the asset in your project."
+
+**Maintenance Section**
+
+**Repair File Identity Button**
+- **Type**: Button
+- **Text**: "Repair File Identity (GUID)"
+- **Height**: 24px
+- **Purpose**: Regenerate GUID and fix file references
+- **Help Text**: "Use this ONLY if you replaced the file manually as we REQUIRE the original FBX in the project to generate the DerivedFBX. This button It assigns a new ID to this file and updates references."
+
+**Repair Confirmation Dialog**
+- **Type**: EditorUtility dialog
+- **Purpose**: Confirm GUID repair operation
+- **Content**: Explains what will happen and why
+
+**Repair Progress Bar**
+- **Type**: EditorUtility progress bar
+- **Purpose**: Show progress during GUID repair
+- **Steps**: 
+  - "Preparing..."
+  - "Updating file ID..."
+  - "Refreshing Unity..."
+  - "Updating connections..."
+  - "Finishing up..."
+
+**Repair Completion Dialog**
+- **Type**: EditorUtility dialog
+- **Purpose**: Show repair results and next steps
+- **Content**: 
+  - Success message
+  - Files updated count
+  - Next steps for restoring original FBX
+
+## Export Inspector Integration
+
+### Derived FBX Filter Toggle
+![Derived FBX Filter Toggle](https://github.com/user-attachments/assets/d5d3c229-211a-49c2-bd56-08445886b0ed)
+- **Type**: Toggle
+- **Label**: "Show Only Derived"
+- **Name**: `derived-fbx-section`
+- **Location**: Export Inspector filters section
+- **Purpose**: Filter asset list to show only Derived FBX assets
+
+### Derived FBX Detection
+![Export Inspector Integration](https://github.com/user-attachments/assets/dfecce32-d79f-48e9-b013-b2b3d527ac6b)
+The system automatically detects Derived FBX assets by:
+- Checking FBX import settings
+- Reading configuration data
+- Validating that base FBX exists
+
+## User Workflows
+
+### Setting Up a Derived FBX
+
+1. **Prepare Base FBX**:
+   - Ensure you have the original/base FBX file
+   - Base FBX should be the unmodified version
+   - Can be in your project or user's project
+
+2. **Modify FBX**:
+   - Make your modifications to the FBX
+   - Save modified version
+   - This becomes your Derived FBX
+
+3. **Configure Derived FBX**:
+   - Select modified FBX in Project window
+   - Open Inspector
+   - Scroll to "YUCP Import Options" section
+   - Enable "Export as Derived FBX" toggle
+
+4. **Add Base FBX**:
+   - Click "Add Base FBX" button
+   - Select base FBX asset in ObjectField
+   - Can add multiple base FBXs (installer uses first compatible)
+   - HEADS UP. **YOU NEED THE ORIGINAL FBX IN THE PROJECT.** If you replaced the original FBX with your edit, **USE THE FIX GUID BUTTON**
+
+5. **Set Metadata**:
+   - Optional: Enter Display Name (e.g., "Blue Shirt Variant")
+   - Optional: Enter Category (e.g., "Clothes/Shirts")
+   - Optional: Configure advanced settings
+
+6. **Verify Configuration**:
+   - Check Export Inspector shows Derived FBX
+   - Verify base FBX is found
+   - Test export to ensure it works
+
+### Exporting Packages with Derived FBXs
+
+1. Configure Derived FBX in Inspector (as above)
+2. Add FBX to export profile's folders
+6. Export profile as normal. Everything is automatic.
+
+### Repairing File References
+
+**When to Use**: After manually replacing the original FBX file.
+
+1. Select Derived FBX in Project window
+2. Open Inspector
+3. Expand "Advanced Settings" foldout
+4. Click "Repair File Identity (GUID)" button
+5. Read confirmation dialog carefully
+6. Click "Yes, Continue"
+7. Wait for repair to complete
+8. Follow next steps shown in completion dialog
+
+**What Happens**:
+- File gets new GUID
+- All references updated to new GUID
+- Original FBX can be reimported
+- Materials and settings preserved
+
+## Advanced Features
+
+### Multiple Base FBXs (Kitbashing)
+
+Multiple base FBXs let you use **several sources** for a single Derived FBX (a kitbashing setup). You add more than one “Base FBX” in the Inspector; the derived asset stays one modified model, but is tied to all of those bases.
+
+**How it works**
+
+- **One patch, one canonical base:** The binary diff is always built from a **single** base — the **first** one you add (the “canonical” base). That same base is used when the patch is applied on install.
+- **All bases required to install:** The patch is encrypted. The decryption key is split across **all** base FBXs. Each base contributes one “share” of the key. To install, the user must have **every** base you configured. If any base is missing, the key can’t be recovered, the patch can’t be decrypted, and installation fails.
+- **Other bases = key holders:** Bases besides the canonical one are not used for the diff itself. They only participate in key splitting. So you’re not diffing against multiple bases; you’re **gating** the derived asset on ownership of multiple sources.
+
+**Summary**
+
+- **Purpose:** Kitbashing — multiple base assets as “sources” for one derived FBX.
+- **Behavior:** Installer needs **all** configured bases (by GUID). It uses the first to resolve paths where needed; the canonical (first) base is used to apply the patch. All bases are required to decrypt the patch.
+- **Use cases:** Require users to own several kits/bases before they can use the derived asset; distribute one kitbashed result that depends on multiple sources.
+
+### Replace Original References
+
+When enabled:
+
+- **Behavior**: After patch generation, replaces the original FBX by updating all scene/prefab references
+- **Use Case**: Seamlessly swap asset in your project
+- **Warning**: Changes references permanently
+
+## Advanced Details
+
+### How Binary Patching Works (Technical)
+
+Derived FBXs use binary patching technology:
+
+1. **Base FBX**: The original, unmodified FBX file
+2. **Derived FBX**: Your modified version of the FBX
+3. **Binary Patch**: Computed differences between base and derived
+4. **Package**: Contains only the patch file (small)
+5. **Installation**: Patch applied to user's base asset to reconstruct derived version
+
+The patching algorithm compares the two files byte-by-byte and stores only the differences, similar to how version control systems store file changes.
+
+### Scanning and Detection
+
+During asset scanning, the system:
+
+1. **FBX Detection**: Identifies FBX files in your project
+2. **Settings Check**: Reads Derived FBX configuration
+3. **Validation**: Verifies Derived FBX is properly configured
+4. **Base Validation**: Checks that base FBX exists
+5. **Metadata Extraction**: Reads display name, category, and other metadata
+6. **List Addition**: Adds to discovered assets list
+
+### Base FBX Resolution
+
+- **GUID Lookup**: Base FBX stored by GUID (unique identifier)
+- **Path Resolution**: Converts GUID to actual file path
+- **Existence Check**: Verifies base file exists in project
+- **Fallback**: Shows warning if base not found
+
+### Export Behavior
+
+During export:
+
+1. **Patch Calculation**: System computes differences between derived and base FBX
+2. **Patch Creation**: Creates binary patch file containing only differences
+3. **Metadata Inclusion**: Includes display name, category, and base GUIDs
+4. **Package Structure**: Organizes patch file in package structure
+5. **Installation Instructions**: Generates metadata for installer
+
+### Package Structure
+
+Exported packages contain:
+
+- **Patch File**: Binary differences (the actual patch data)
+- **Metadata**: Display name, category, base GUIDs
+- **Installer Data**: Instructions for applying patch during installation
+
+### Installation Behavior
+
+When users install your package:
+
+1. **Base Detection**: Installer searches for compatible base FBX in user's project
+2. **Patch Application**: Applies binary patch to found base FBX
+3. **Asset Creation**: Creates Derived FBX from patched base
+4. **Reference Updates**: Updates scene/prefab references if configured
+5. **Completion**: Derived FBX is ready to use
+
+## Troubleshooting
+
+### Base FBX Not Found
+
+**Problem**: Warning "Derived FBX origin file not found"
+
+**Solution**:
+- Verify base FBX exists at specified path
+- Check base FBX GUID is correct
+- Ensure base FBX is in project
+- Update base FBX reference if file moved
+
+### Patch Generation Fails
+
+**Problem**: Export fails when generating Derived FBX patch
+
+**Solution**:
+- Verify base FBX and derived FBX are compatible
+- Check both files are valid FBX files
+- Ensure base FBX exists and is accessible
+- Check console for specific errors
+
+### References Not Updating
+
+**Problem**: "Replace Original References" enabled but references don't update
+
+**Solution**:
+- References update after patch generation
+- Ensure patch generation completed successfully
+- Check if scenes/prefabs are locked
+- Try manually updating references
+
+### GUID Repair Issues
+
+**Problem**: GUID repair doesn't work or causes issues
+
+**Solution**:
+- Only use if you replaced file manually
+- Ensure you have backups
+- Follow completion dialog instructions
+- Check console for errors during repair
