@@ -2868,3 +2868,227 @@ Debug symbols contain information that helps debuggers:
 - **Document Settings**: Keep track of what preset you used
 - **Performance**: More aggressive = slower export and more performance impact
 - **Compatibility**: Some obfuscation may affect reflection-based code
+
+# Package Exporter CLI & GitHub Actions
+
+The Package Exporter can run **headlessly** via Unity’s batch mode and `-executeMethod`. That lets you export from the command line, scripts, or CI (e.g. GitHub Actions) without opening the editor.
+
+---
+
+## CLI interface
+
+### Entry point
+
+The CLI is implemented in **`PackageExporterBatch`** (`Bridge/PackageExporterBatch.cs`). It exports a single profile and exits.
+
+- **Method**: `YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export`
+- **Invocation**: Run Unity with `-batchmode -quit -projectPath <path> -executeMethod <method>` and the environment variables below.
+
+### Environment variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| **`YUCP_EXPORT_PROFILE_PATH`** | **Yes** | Unity asset path to an **Export Profile** asset (e.g. `Assets/ExportProfiles/MyProfile.asset`). The profile must exist in the project. |
+| **`YUCP_EXPORT_OUTPUT_FILE`** | No | File path where the **full path of the exported .unitypackage** is written on success (one line). Useful in CI to know the exact output path. |
+
+### Unity command
+
+```bash
+Unity -batchmode -quit -projectPath <PROJECT_PATH> -executeMethod YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export
+```
+
+Replace `<PROJECT_PATH>` with the root of your Unity project (the folder containing `Assets`, `Packages`, `ProjectSettings`).
+
+- **Windows**: Use the Unity Editor executable (e.g. from Unity Hub). Example:  
+  `"C:\Program Files\Unity\Hub\Editor\2022.3.x\Editor\Unity.exe"`  
+- **macOS**:  
+  `/Applications/Unity/Hub/Editor/2022.3.x/Unity.app/Contents/MacOS/Unity`  
+- **Linux**:  
+  `/opt/Unity/Editor/Unity` (or your installation path).
+
+Use the **same Unity version** your project targets (e.g. 2022.3).
+
+### Exit codes
+
+- **0** — Export succeeded.
+- **1** — Export failed (missing profile, load error, or `PackageBuilder.ExportPackage` reported failure).
+
+### Console output
+
+Progress is printed to stdout as:
+
+```
+[YUCP-Export] 0.00% - Collecting assets...
+[YUCP-Export] 50.00% - Building package...
+...
+```
+
+On failure, an error message is printed (e.g. `[YUCP-Export] Error: ...`).
+
+### Output .unitypackage
+
+The **output path** is defined by the **Export Profile**:
+
+- **File name**: `{packageName}_{version}.unitypackage` (from the profile’s Package Name and Version).
+- **Directory**: The profile’s **Export Path** (Export Options). If empty, the user’s **Desktop** is used.
+
+So the CLI does **not** take an output path as an argument; it uses the profile. Configure **Export Path** in the profile (e.g. `dist`, `build`, or an absolute path) so the .unitypackage is written where you expect (e.g. inside the project for CI).
+
+If you set **`YUCP_EXPORT_OUTPUT_FILE`**, the CLI writes the **full path** of that .unitypackage into the given file on success. You can read it from scripts or CI to upload the artifact, attach it to a release, etc.
+
+---
+
+## Prerequisites
+
+1. **Unity project** with **YUCP Dev Tools** (Package Exporter) installed.
+2. An **Export Profile** asset:
+   - Create and configure it in the editor (**Tools → YUCP → Package Exporter**, then create/edit a profile).
+   - Save it under `Assets/` (or similar) so it has an asset path like `Assets/ExportProfiles/MyProfile.asset`.
+3. **Export Path** set in the profile if you want a specific output directory (recommended for CI).
+
+---
+
+## Local usage
+
+### 1. Set environment variables
+
+**Windows (PowerShell):**
+
+```powershell
+$env:YUCP_EXPORT_PROFILE_PATH = "Assets/ExportProfiles/MyProfile.asset"
+$env:YUCP_EXPORT_OUTPUT_FILE = "dist/exported-path.txt"  # optional
+```
+
+**macOS / Linux (bash):**
+
+```bash
+export YUCP_EXPORT_PROFILE_PATH="Assets/ExportProfiles/MyProfile.asset"
+export YUCP_EXPORT_OUTPUT_FILE="dist/exported-path.txt"  # optional
+```
+
+### 2. Run Unity
+
+**Windows (PowerShell):**
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\2022.3.0f1\Editor\Unity.exe" `
+  -batchmode -quit `
+  -projectPath "C:\path\to\your\UnityProject" `
+  -executeMethod YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export
+```
+
+**macOS / Linux:**
+
+```bash
+/Applications/Unity/Hub/Editor/2022.3.0f1/Unity.app/Contents/MacOS/Unity \
+  -batchmode -quit \
+  -projectPath /path/to/your/UnityProject \
+  -executeMethod YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export
+```
+
+Adjust the Unity version and project path to your setup.
+
+### 3. Use the output (optional)
+
+If you set `YUCP_EXPORT_OUTPUT_FILE`, read the path from that file after a successful run (e.g. to copy the .unitypackage elsewhere or run a post-export script).
+
+---
+
+## GitHub Actions
+
+You run Unity in batch mode on a runner, set the same env vars, and invoke `PackageExporterBatch.Export` via `-executeMethod`. Two practical options:
+
+1. **game-ci/unity-builder** — uses a Unity Docker image, supports a **custom build method** (`buildMethod`). You point it at `PackageExporterBatch.Export` and pass the env vars.
+2. **Install Unity on the runner** (e.g. Unity Hub, or a custom action) and run the Unity executable yourself with `-batchmode -quit -projectPath ... -executeMethod ...`.
+
+Below is an example using **game-ci/unity-builder**.
+
+### Example workflow (game-ci/unity-builder)
+
+This workflow:
+
+1. Checks out the repo.
+2. Runs Unity via **game-ci/unity-builder** with **buildMethod** = `PackageExporterBatch.Export`.
+3. Sets **`YUCP_EXPORT_PROFILE_PATH`** (and optionally **`YUCP_EXPORT_OUTPUT_FILE`**).
+4. Uses the profile’s **Export Path** so the .unitypackage is written under the project (e.g. `dist/`).
+5. Uploads the produced .unitypackage as an artifact.
+
+```yaml
+name: Export Package (YUCP Package Exporter)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Export .unitypackage
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          YUCP_EXPORT_PROFILE_PATH: "Assets/ExportProfiles/MyProfile.asset"
+          YUCP_EXPORT_OUTPUT_FILE: "${{ github.workspace }}/dist/exported-path.txt"
+        with:
+          targetPlatform: StandaloneLinux64
+          unityVersion: 2022.3.0f1
+          projectPath: .
+          buildMethod: YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export
+          buildName: PackageExport
+          buildsPath: dist
+
+      - name: Upload .unitypackage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unitypackage
+          path: dist/
+```
+
+**Important:**
+
+- **`UNITY_LICENSE`** must be set (e.g. from a repo secret). See [GameCI activation](https://game.ci/docs/github/activation).
+- **`YUCP_EXPORT_PROFILE_PATH`** must match an Export Profile in your project (e.g. under `Assets/ExportProfiles/`).
+- **`buildMethod`** is the CLI entry point. The builder runs Unity with `-executeMethod` set to this.
+- **`targetPlatform`** is required by unity-builder. For “editor-only” export, `StandaloneLinux64` on Linux runners is a common choice. Use `StandaloneWindows64` if you use Windows runners.
+- **`buildsPath`** (e.g. `dist`) is where the builder expects output. Align your profile’s **Export Path** with this (e.g. `dist` or `dist/package`) so the .unitypackage ends up under `dist/` and the upload-artifact step can publish it.
+- **`YUCP_EXPORT_OUTPUT_FILE`** is optional. If set, the exporter writes the full .unitypackage path into that file. You can use it in later steps (e.g. to upload only that file).
+
+### Alternative: run Unity yourself
+
+If you prefer not to use unity-builder, you can:
+
+1. Install Unity on the runner (e.g. via Unity Hub or a Docker image that includes Unity).
+2. Set `YUCP_EXPORT_PROFILE_PATH` and, if you want, `YUCP_EXPORT_OUTPUT_FILE`.
+3. Run the Unity executable with:
+
+   ```bash
+   Unity -batchmode -quit -projectPath ${{ github.workspace }} \
+     -executeMethod YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export
+   ```
+
+4. Use the profile’s Export Path (or `YUCP_EXPORT_OUTPUT_FILE`) to locate the .unitypackage and add a step to **upload-artifact** or **upload-release-asset** as needed.
+
+### Attaching to a GitHub Release
+
+To attach the exported .unitypackage to a **GitHub Release**:
+
+1. Build the .unitypackage as above (either with unity-builder or your own Unity run).
+2. Use **`softprops/action-gh-release`** (or similar) and add the .unitypackage to `files`. The path comes from your **Export Path** or from `YUCP_EXPORT_OUTPUT_FILE` if you read it in a prior step.
+
+---
+
+## Troubleshooting
+
+| Issue | What to check |
+|-------|----------------|
+| **`YUCP_EXPORT_PROFILE_PATH` is not set** | Define the env var before running Unity. |
+| **Could not load ExportProfile at '...'** | The asset path must be valid (e.g. `Assets/ExportProfiles/MyProfile.asset`). Ensure the profile exists and the path is correct. |
+| **Export failed (`result.success` false)** | Inspect the console output for `[YUCP-Export] Error: ...`. Fix profile config (folders, validation, dependencies, etc.) and try again. |
+| **.unitypackage not where you expect** | The path is decided by the **Export Path** in the profile (and `packageName` / `version`). Set Export Path explicitly for CI. |
+| **game-ci: license / activation errors** | Follow [GameCI activation](https://game.ci/docs/github/activation) and ensure `UNITY_LICENSE` is valid. |
+| **game-ci: buildMethod not run** | Confirm `buildMethod` is exactly `YUCP.DevTools.Editor.PackageExporter.Bridge.PackageExporterBatch.Export` and that the project contains the Package Exporter. |
