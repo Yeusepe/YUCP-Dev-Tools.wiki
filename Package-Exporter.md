@@ -2112,7 +2112,7 @@ Multiple base FBXs let you use **several sources** for a single Derived FBX (a k
 
 **How it works**
 
-- **One patch, one canonical base:** The binary diff is always built from a **single** base — the **first** one you add (the “canonical” base). That same base is used when the patch is applied on install.
+- **One patch, one canonical base:** The binary diff is always built from a **single** base, aka. the **first** one you add (the “canonical” base). That same base is used when the patch is applied on install.
 - **All bases required to install:** The patch is encrypted. The decryption key is split across **all** base FBXs. Each base contributes one “share” of the key. To install, the user must have **every** base you configured. If any base is missing, the key can’t be recovered, the patch can’t be decrypted, and installation fails.
 - **Other bases = key holders:** Bases besides the canonical one are not used for the diff itself. They only participate in key splitting. So you’re not diffing against multiple bases; you’re **gating** the derived asset on ownership of multiple sources.
 
