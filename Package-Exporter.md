@@ -1888,42 +1888,19 @@ Derived FBX settings are configured in Unity's standard FBX Import Settings Insp
 
 ### YUCP Import Options Section
 
-**Section Header**
-- **Type**: Label
-- **Text**: "YUCP Import Options"
-- **Style**: Bold label
-
-**Help Box**
-- **Type**: HelpBox
-- **Message Type**: Info
-- **Text**: "Configure how this asset is exported as a lightweight derived FBX package. Derived FBXs allow you to distribute modifications without including the original large assets."
-
 ### Main Configuration Card
 
 **Export as Derived FBX Toggle**
-- **Type**: ToggleLeft
-- **Label**: "Export as Derived FBX"
-- **Location**: Card header
 - **Purpose**: Enable/disable Derived FBX export for this asset
 - **Behavior**: 
   - When enabled, shows configuration options
   - When disabled, asset exports normally
-
-### Source Section
-
-**Section Header**
-- **Type**: Label
-- **Text**: "Source"
-- **Style**: Mini bold label
 
 **Base FBX List**
 
 Each base FBX is displayed with:
 
 **Base FBX ObjectField**
-- **Type**: ObjectField
-- **Label**: "Base FBX {number}"
-- **Tooltip**: "A base FBX that this derived asset can be reconstructed from."
 - **Purpose**: Select base FBX asset
 - **Behavior**: 
   - Drag and drop FBX asset
@@ -1931,100 +1908,33 @@ Each base FBX is displayed with:
   - Stores GUID reference
 
 **Remove Button**
-- **Type**: Button
-- **Text**: "Remove"
-- **Width**: 70px
 - **Purpose**: Remove base FBX from list
-137-142`
-
-**Error Message**
-- **Type**: HelpBox
-- **Message Type**: Error
-- **Text**: "REQUIRED: Add at least one base FBX. This patch will store ONLY the differences between your file and each base."
-- **Visibility**: Shown when no base FBX configured
-
-**Help Text**
-- **Type**: Label (help text style)
-- **Text**: "Add one or more base FBXs. The installer will use the first compatible base it finds."
-- **Visibility**: Shown when base FBXs exist
-
-**Add Base FBX Button**
-- **Type**: Button
-- **Text**: "Add Base FBX"
-- **Height**: 22px
-- **Purpose**: Add another base FBX slot
-- **Behavior**: Adds empty slot to list
 
 ### Package Metadata Section
 
-**Section Header**
-- **Type**: Label
-- **Text**: "Package Metadata"
-- **Style**: Mini bold label
-
 **Display Name Field**
 - **Type**: TextField
-- **Label**: "Display Name"
-- **Tooltip**: "The name used for this patch in the package installer."
 - **Purpose**: User-friendly name for the patch
 - **Default**: File name without extension
 - **Help Text**: "The user-friendly name shown in the installer (e.g., 'Blue Shirt Variant')."
 
 **Category Field**
-- **Type**: TextField
-- **Label**: "Category"
-- **Tooltip**: "Group this patch under a category in the package installer."
 - **Purpose**: Organize patches in installer
 - **Help Text**: "Organizes patches in the installer (e.g., 'Clothes/Shirts')."
 
 ### Advanced Settings
-
-**Advanced Settings Foldout**
-- **Type**: Foldout
-- **Label**: "Advanced Settings"
-- **Purpose**: Show/hide advanced options
-- **State**: Saved in SessionState
-
 **Reference Handling Section**
 
 **Replace Original References Toggle**
 - **Type**: Toggle
-- **Label**: "Replace Original References"
-- **Tooltip**: "After generating the derived FBX, automatically update all scene/prefab references to point to this new file instead of the original."
 - **Purpose**: Automatically update references after patch generation
 - **Help Text**: "When enabled, Unity will update all scenes and prefabs to use THIS patch file instead of the Original FBX. Useful if you want to seamlessly swap the asset in your project."
 
 **Maintenance Section**
 
 **Repair File Identity Button**
-- **Type**: Button
-- **Text**: "Repair File Identity (GUID)"
-- **Height**: 24px
 - **Purpose**: Regenerate GUID and fix file references
 - **Help Text**: "Use this ONLY if you replaced the file manually as we REQUIRE the original FBX in the project to generate the DerivedFBX. This button It assigns a new ID to this file and updates references."
-
-**Repair Confirmation Dialog**
-- **Type**: EditorUtility dialog
-- **Purpose**: Confirm GUID repair operation
-- **Content**: Explains what will happen and why
-
-**Repair Progress Bar**
-- **Type**: EditorUtility progress bar
-- **Purpose**: Show progress during GUID repair
-- **Steps**: 
-  - "Preparing..."
-  - "Updating file ID..."
-  - "Refreshing Unity..."
-  - "Updating connections..."
-  - "Finishing up..."
-
-**Repair Completion Dialog**
-- **Type**: EditorUtility dialog
-- **Purpose**: Show repair results and next steps
-- **Content**: 
-  - Success message
-  - Files updated count
-  - Next steps for restoring original FBX
 
 ## Export Inspector Integration
 
