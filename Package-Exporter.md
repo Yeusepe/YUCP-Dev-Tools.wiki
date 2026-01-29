@@ -2118,7 +2118,7 @@ Multiple base FBXs let you use **several sources** for a single Derived FBX (a k
 
 **Summary**
 
-- **Purpose:** Kitbashing — multiple base assets as “sources” for one derived FBX.
+- **Purpose:** Kitbashing: multiple base assets as “sources” for one derived FBX.
 - **Behavior:** Installer needs **all** configured bases (by GUID). It uses the first to resolve paths where needed; the canonical (first) base is used to apply the patch. All bases are required to decrypt the patch.
 - **Use cases:** Require users to own several kits/bases before they can use the derived asset; distribute one kitbashed result that depends on multiple sources.
 
