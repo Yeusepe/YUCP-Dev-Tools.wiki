@@ -1725,7 +1725,7 @@ Imagine you have two nearly identical LEGO structures. Instead of sending someon
 - ✅ Your package is tiny (1MB instead of 50MB)
 - ✅ Faster uploads and downloads
 - ✅ You don't need permission to share the original model
-- ✅ You can create multiple color variants easily
+- ✅ You can create mesh, color, blend shape and other variants easily
 
 **For Users:**
 - ✅ Fast downloads (1MB vs 50MB)
