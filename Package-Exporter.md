@@ -1923,18 +1923,51 @@ Each base FBX is displayed with:
 - **Help Text**: "Organizes patches in the installer (e.g., 'Clothes/Shirts')."
 
 ### Advanced Settings
+
 **Reference Handling Section**
 
-**Replace Original References Toggle**
-- **Type**: Toggle
-- **Purpose**: Automatically update references after patch generation
-- **Help Text**: "When enabled, Unity will update all scenes and prefabs to use THIS patch file instead of the Original FBX. Useful if you want to seamlessly swap the asset in your project."
+**Replace Original References Toggle**  
+- **Type**: Toggle  
+- **Purpose**: Automatically update references after patch generation  
+- **Help Text**: “When enabled, Unity will update all scenes and prefabs to use THIS patch file instead of the Original FBX. Useful if you want to seamlessly swap the asset in your project.”  
 
-**Maintenance Section**
+<img width="833" height="57" alt="image" src="https://github.com/user-attachments/assets/d3483c19-429a-42e4-88f7-b844d93be427" />
 
-**Repair File Identity Button**
-- **Purpose**: Regenerate GUID and fix file references
-- **Help Text**: "Use this ONLY if you replaced the file manually as we REQUIRE the original FBX in the project to generate the DerivedFBX. This button It assigns a new ID to this file and updates references."
+---
+
+**Restore Original FBX Section**
+
+**Restore Original FBX (Guided) Button**  
+- **Type**: Button  
+- **Purpose**: Guided restore flow that lets you bring the original FBX back using a `.unitypackage`  
+- **When to Use**: Use this only if you replaced the original FBX with the derived version and now want the original back in the project.  
+- **What It Does (in order)**:  
+  1) Fixes the derived FBX file ID (GUID)  
+  2) Imports only the selected original FBX from the package  
+  3) Sets the original FBX as the base  
+
+<img width="944" height="74" alt="image" src="https://github.com/user-attachments/assets/4412a58a-587d-407d-9e1d-8996c733aefd" />
+
+---
+
+### Guided Restore Flow
+
+**Step 1 — Choose the package**  
+- Pick the `.unitypackage` that contains the original FBX you want to restore.  
+
+<img width="427" height="582" alt="image" src="https://github.com/user-attachments/assets/28257e94-fea5-4013-b718-184b0a14fcc9" />
+
+**Step 2 — Select the original FBX**  
+- Choose the FBX inside the package that should become the base.  
+- If the selected FBX would import over the derived FBX (same folder/name), the wizard warns you and you must pick a different FBX or move the derived FBX first.  
+
+<img width="427" height="582" alt="image" src="https://github.com/user-attachments/assets/2d81c2c6-95bb-4149-a3a2-73a29ddb3cfe" />
+
+**Step 3 — Confirm and restore**  
+- The wizard shows exactly what will happen, then you click **Restore Original Now**.  
+- Reminder: this changes asset IDs—make a backup first.  
+
+<img width="427" height="582" alt="image" src="https://github.com/user-attachments/assets/8d12e762-aca9-4538-a764-d02d7c011206" />
 
 ## Export Inspector Integration
 
