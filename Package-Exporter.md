@@ -1675,138 +1675,154 @@ You can make the asset list taller or shorter:
 - Make sure the profile is saved
 
 # Derived FBXs
-## Overview
 
-Derived FBXs are a powerful feature that allows you to distribute modifications to 3D models (FBX files) without including the original large asset files. Instead, only the differences (binary patches) are stored, creating lightweight packages that can be applied to users' existing base assets.
+Derived FBXs let you share **edits to a model** without shipping the original model file.
 
-Imagine you have two nearly identical LEGO structures. Instead of sending someone the entire rebuilt structure, you just give them instructions: **"Remove the 3 red bricks from the left side and add 2 blue bricks to the top."** That's exactly what a Derived FBX does!
+Instead of exporting and redistributing a full FBX, a Derived FBX package ships a **patch** (a “difference file”). When someone installs it, their computer combines:
 
-### The Normal Way (Without Derived FBX)
+* the **base FBX** they already have
+* the **patch** from the package
 
-**Like sending the entire rebuilt LEGO structure:**
-- You modify a 3D model (like changing a red shirt to blue)
-- You include the ENTIRE modified model file in your package
-- The file might be 50MB or larger
-- Users have to download the whole 50MB file
-- Even though 49MB of it is exactly the same as what they already have
+…and locally rebuilds the edited result.
 
-**Example:** You want to share a blue version of a red shirt model
-- You send: The entire 50MB shirt file (red shirt → blue shirt)
-- User downloads: 50MB
-- User already has: The red shirt (but still downloads everything)
-
-### The Derived FBX Way
-
-**Like sending just the LEGO change instructions:**
-- You modify a 3D model (change red shirt to blue)
-- The system creates a tiny "instruction file" that says: "Change the red color to blue"
-- This instruction file is maybe 1MB (instead of 50MB!)
-- Users already have the original model (the red shirt)
-- When they install your package, the instructions apply to their existing model
-- Their red shirt becomes a blue shirt!
-
-**Example:** Same blue shirt scenario
-- You send: A 1MB instruction file that says "make it blue"
-- User downloads: Just 1MB
-- User already has: The red shirt
-- Result: Their red shirt becomes blue (using your instructions)
-
-**It's like:**
-- **Normal way:** Sending someone a complete photo album when you only changed one photo
-- **Derived FBX way:** Sending them a note saying "replace photo #5 with this new one"
-
-**Or:**
-- **Normal way:** Mailing someone an entire book when you only changed one chapter
-- **Derived FBX way:** Mailing them a small insert page with the new chapter
-
-### Why This Matters
-
-**For You (Package Creator):**
-- ✅ Your package is tiny (1MB instead of 50MB)
-- ✅ Faster uploads and downloads
-- ✅ You don't need permission to share the original model
-- ✅ You can create mesh, color, blend shape and other variants easily
-
-**For Users:**
-- ✅ Fast downloads (1MB vs 50MB)
-- ✅ They use their existing model (no duplicate files)
-- ✅ Easy to install (just applies your changes)
-- ✅ Can have multiple variants of the same base model
-
-### The Magic
-
-The system automatically:
-1. Compares your modified model to the original
-2. Finds what's different (like "color changed from red to blue")
-3. Creates a tiny instruction file with just those differences
-4. Packages that instruction file (not the whole model)
-5. When users install, it applies your instructions to their original model
-
-## Visual Workflow
-
-1. **You Have**: Original FBX (user's asset)
-2. **You Modify**: Create your version (blue shirt)
-3. **System Creates**: Binary patch (difference file)
-4. **Package Contains**: Just the patch (tiny file)
-5. **User Installs**: Patch applies to their original
-6. **Result**: User gets your modified version
-
-### Key Benefits
-
-- **Small Package Sizes**: Only differences are stored, not entire models
-- **Legal Compliance**: Don't need to redistribute original assets
-- **Efficient Distribution**: Faster downloads and smaller storage
-- **Flexible**: Multiple patches can target the same base asset
-
-### Use Cases
-
-- Modifying purchased assets you can't redistribute
-- Creating variants of existing models
-- Sharing incremental updates to large models
-- Distributing modifications to protected assets
-
-## How It Works
-
-The process is straightforward:
-
-1. **You start with**: An original FBX model (the "base")
-2. **You modify it**: Make your changes (colors, textures, geometry, etc.)
-3. **System calculates**: The differences between original and your version
-4. **Patch is created**: A small file containing only those differences
-5. **Package includes**: Just the patch file (not the whole model!)
-6. **User installs**: Their original model + your patch = your modified version
-
-## Why You Can’t Get the Original FBX From a Derived FBX (Without the Original)
-
-### The Core Idea
-
-A **Derived FBX** in the Package Exporter is not a full 3D model file. What gets stored and distributed is a **binary patch.** Only the *differences* between the original (base) FBX and your modified version. The original FBX itself is never included in the package.
-
-So:
-
-- **You have:** a small patch file (e.g. `.hdiff`) + metadata (names, base GUIDs, etc.).
-- **You don’t have:** the full base FBX or the full modified FBX as standalone files in the package.
-
-That’s why you can’t “extract” or “reconstruct” the original FBX from the derived FBX: the derived FBX *is* the patch. The original isn’t stored anywhere in the package.
----
-
-### What the Patch Actually Contains
-
-The system uses **HDiffPatch** (see `HDiffPatchWrapper.cs`, `PatchBuilder.cs`):
-
-1. **CreateDiff** compares the base FBX and the modified FBX byte-by-byte.
-2. It writes a **.hdiff** file that only stores:
-   - **Instructions** like “at offset X, replace these bytes with those” or “insert this block here.”
-   - **Metadata** such as the expected base file size (`oldSize`) and resulting size (`newSize`).
-
-It does **not** store:
-
-- The full base FBX.
-- The full modified FBX.
-
-So the patch is literally “how to change the base into the modified version.” Without the base, those instructions can’t be applied.
+This is the same core idea behind **delta updates** and **data differencing**: store *changes* (“deltas”) rather than full copies. 
 
 ---
+
+## For non-technical readers
+
+Imagine you and a friend both own the **same LEGO set**.
+
+You build a custom variant: different colors, a new wing, a small detail change.
+
+### The “normal” way
+
+You ship your friend your whole rebuilt LEGO model.
+
+* Big box
+* Lots of pieces they already own
+* Expensive and slow
+
+### The Derived FBX way
+
+You ship your friend **only the build instructions for what changed**.
+
+* “Remove these pieces here”
+* “Swap these pieces here”
+* “Add these pieces here”
+
+Your friend uses **their own original set** plus your instructions to rebuild the custom version.
+
+That’s what a Derived FBX is: **instructions + tiny new parts**, not the entire original set. 
+### What you’re downloading
+
+A Derived FBX download is **not** “the model”.
+
+It’s closer to:
+
+* a **set of edit instructions**
+* plus **just the new bits** needed for your changes
+
+It only becomes a full “edited FBX” when it’s applied to the base model that’s already on your computer.
+
+### What you are *not* downloading
+
+You are **not** downloading:
+
+* the creator’s original base FBX
+* a hidden copy of someone else’s asset
+* a full duplicate of a paid model inside the package
+
+### What happens when you install
+
+When you install a Derived FBX package, the system:
+
+* finds the base FBX in your project (the one you already own)
+* checks it matches what the patch expects
+* applies the patch to produce the edited result locally
+
+This is exactly how binary patching tools are designed: they take an **old/base file** plus a **diff/patch file** to produce a **new file**.
+
+### Why would you use this
+
+**For users**
+
+* Faster downloads
+* Less duplicated storage
+* Variants of the same base asset stay clean and organized
+
+**For creators**
+
+* Smaller packages
+* Easier updates
+* You can distribute edits without redistributing the base asset
+
+If you don’t already have the base asset, a Derived FBX package **doesn’t magically give it to you**.
+
+It’s instructions. Not the original.
+
+---
+
+## Key terms
+
+**Base FBX**
+The original model the user already has installed.
+
+**Derived FBX patch**
+A compact file that describes how to transform the base FBX into the edited version.
+
+**Output FBX**
+The rebuilt “edited model” that is created locally after patching.
+
+**Metadata**
+Info that helps the system locate the correct base asset and validate it before patching.
+
+---
+
+## What’s inside the package
+
+A Derived FBX package typically contains:
+
+* a **patch/delta file** (the “what changed” data)
+* **metadata** that points to the expected base asset
+* optional integrity data so mismatches fail loudly
+
+A Derived FBX package does **not** contain:
+
+* the full base FBX
+* a raw, standalone copy of the edited FBX as a normal distributable model file
+
+This aligns with how delta encoding is defined: differences (“deltas”) are stored instead of whole files when that’s more efficient.
+
+---
+
+## Why it’s safe
+
+### “Can someone extract the original FBX from a Derived FBX package?”
+
+No. It is impossible, because the package doesn’t include the base FBX in the first place.
+
+A patch is designed to be applied like:
+
+* **old/base file + patch file → new/edited file**
+
+HDiffPatch (the patching system used here) explicitly models patching this way, and its tooling expects an **oldPath** plus a **diffFile** to produce an output.
+
+You can’t “extract” a base model that simply isn’t inside the package.
+
+### “Could the patch secretly contain the entire base model anyway?”
+
+A delta patch can include **some literal data** (because changes need to be represented), but it’s not designed as “the base model hidden in a trench coat.”
+
+More importantly: even if a patch contains a lot of *new* bytes, that’s still not the *base* asset. It reflects the edited result, not the original someone is trying to protect. Normally, *pieces of clothing and other assets made for the avatar contain more topological, skinning weight, and bone information than a Derived FBX.*
+
+Delta systems are meant to avoid resending unchanged data; when differences are small, patches get very small. When differences are large, patches can get larger too—that’s normal.
+
+### “If I already own the base, does this let me get the edited model?”
+
+Yes. That’s the intended behavior.
+
+Derived FBXs are not DRM. They’re a distribution method that avoids redistributing the base while still enabling legitimate owners to apply changes.
 
 ### Why “Reconstructing” the Original Is Impossible
 
@@ -1868,6 +1884,91 @@ The apply step uses **HPatch** (from HDiffPatch). If the base is wrong or missin
 | Can I “reverse” the patch to get the original? | **No.** The format is one-way (base + patch → modified). |
 | What if I use a different FBX as base? | Hash check (when used) and size check prevent that; apply fails. |
 | Does the package ever include the original? | **No.** By design, the original is never exported. |
+
+
+---
+
+## Technical deep dive (for people who want specifics)
+
+### The core model: delta encoding + patching
+
+Derived FBXs use the same fundamental mechanism as many update systems:
+
+* compute a **diff** between old/base and new/modified
+* distribute the diff
+* **patch** reconstructs the new file from old + diff
+
+This is standard “data differencing” / delta encoding: store differences instead of complete files.
+
+### HDiffPatch: the patch engine
+
+HDiffPatch is a diff/patch library and toolset for binary data.
+Its patch workflow expects inputs in the form:
+
+* **hpatchz … oldPath diffFile outNewPath**
+
+That requirement is the important safety property: the patch is not a complete model file; it’s meant to be applied *to* a base file.
+
+### What the patch contains (conceptually)
+
+Most binary delta formats behave like a tiny “instruction language”:
+
+* copy blocks from the old/base file
+* insert literal bytes that are new or changed
+
+This “copy from old + write literals” model is a common way delta systems achieve small patches. ([Wikipedia][1])
+
+### What the patch does not contain
+
+It does not contain the full old/base file unless someone deliberately and pointlessly made a “patch” that’s basically a full duplicate—which defeats the point of delta encoding.
+
+---
+
+## Extra safety in this implementation (encrypted patch payloads)
+
+Beyond “base required for patching,” this system can also protect the patch payload itself using standard cryptographic building blocks:
+
+* **AES** as the symmetric cipher standard
+* **CBC mode** as a standardized block cipher mode of operation
+* **HMAC** for integrity and authenticity checks
+* **SHA-two family hashes** for secure digests used in validation
+
+What this means in practice:
+
+* the patch file can be **unreadable** without the correct key
+* tampering can be **detectable** (authentication fails)
+
+So there are two layers:
+
+* **You can’t patch without the base** (by design of delta patching)
+* **You can’t even decrypt/validate the patch payload without meeting the expected conditions** (implementation choice, using standard primitives)
+
+---
+
+## What Derived FBXs are not
+
+To prevent misunderstandings:
+
+* **Not a “compressed FBX”**
+  It’s not a zip of the model. It’s a patch workflow.
+
+* **Not an asset ripper**
+  It doesn’t grant you a base asset you don’t already have.
+
+* **Not DRM**
+  It won’t stop a determined person from redistributing an output they already have access to (that’s a separate licensing problem).
+
+---
+
+## Practical expectations
+
+### Patch size varies
+
+If edits are small relative to the base, patches are usually tiny. If the model is heavily changed, the patch can grow, as delta encoding is most effective when differences are small.
+
+### Base versions matter
+
+If someone has a different version of the base asset than the patch expects, patching should fail or produce incorrect output, this is normal for all delta patch systems. 
 
 
 ## Accessing Derived FBX Settings
